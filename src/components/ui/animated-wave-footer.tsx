@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import BrandLogo from "@/components/BrandLogo";
+import { Accent } from "@/components/ui/SectionHeading";
 import {
   Link2,
   Camera,
@@ -70,9 +71,19 @@ const stars = Array.from({ length: 46 }, (_, i) => {
 export default function AnimatedWaveFooter() {
   const pathname = usePathname();
   const [subscribed, setSubscribed] = React.useState(false);
+  // The contact page already is the call to action, so the footer drops its headline there.
+  const showCta = pathname !== "/contact";
 
   return (
-    <footer className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-b from-forest to-night pt-20 text-white dark:border dark:border-white/10">
+    /*
+     * The night bookend to the sunrise hero: edge to edge, a full screen tall, rounded where it
+     * meets the page (the hero is rounded at the bottom, the footer at the top).
+     */
+    <footer
+      className={`relative isolate flex flex-col overflow-clip rounded-t-[2.5rem] bg-linear-to-b from-forest to-night text-white dark:border-t dark:border-white/10 ${
+        showCta ? "min-h-svh" : ""
+      }`}
+    >
       {/* Night sky: the end of the solar day that the home page follows. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         {stars.map((st, i) => (
@@ -91,7 +102,7 @@ export default function AnimatedWaveFooter() {
           />
         ))}
         {/* Crescent moon */}
-        <div className="absolute right-[8%] top-10 h-16 w-16 rounded-full shadow-[inset_-14px_6px_0_0_#f3ecd2] [filter:drop-shadow(0_0_24px_rgb(243_236_210/0.35))] sm:h-20 sm:w-20 sm:shadow-[inset_-18px_8px_0_0_#f3ecd2]" />
+        <div className="absolute right-[8%] top-24 h-16 w-16 sm:top-28 rounded-full shadow-[inset_-14px_6px_0_0_#f3ecd2] [filter:drop-shadow(0_0_24px_rgb(243_236_210/0.35))] sm:h-20 sm:w-20 sm:shadow-[inset_-18px_8px_0_0_#f3ecd2]" />
       </div>
 
       {/* Animated waves */}
@@ -113,8 +124,40 @@ export default function AnimatedWaveFooter() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-5 pt-24 sm:px-12 sm:pt-28">
+        {showCta && (
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <div className="max-w-5xl">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sun">
+                <span className="h-1.5 w-1.5 rounded-full bg-sun" /> Ready when you are
+              </p>
+              <h2 className="mt-5 text-[clamp(2.5rem,8vw,5rem)] font-semibold leading-[0.98] tracking-tight text-balance">
+                Let&apos;s talk about your <Accent><span className="text-sun">next solar</span></Accent> project.
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
+                A free survey, a clear quote and a system designed around your roof — usually within a week.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <Link
+                href="/contact"
+                transitionTypes={navTransition(pathname, "/contact")}
+                className="group btn btn-md sm:btn-lg bg-sun text-night shadow-[0_10px_40px_-10px_rgb(255_178_30/0.6)] hover:bg-white"
+              >
+                Get started now
+                <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+              <a
+                href={site.phoneHref}
+                className="btn btn-md sm:btn-lg border border-white/25 bg-white/5 backdrop-blur-md hover:border-white/60 hover:bg-white/10"
+              >
+                <PhoneCall /> {site.phone}
+              </a>
+            </div>
+          </div>
+        )}
+
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 ${showCta ? "mt-auto pt-20 sm:pt-24" : ""}`}>
           {/* Brand + newsletter */}
           <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="flex items-center gap-2.5">
@@ -125,7 +168,7 @@ export default function AnimatedWaveFooter() {
               Clean, affordable solar for homes and businesses — designed, installed and looked after by one team.
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold">Stay connected</h2>
+            <h2 className="mt-8 text-base font-semibold">Stay connected</h2>
             {subscribed ? (
               <p className="mt-3 flex items-center gap-2 text-sm text-sun">
                 <Check className="h-4 w-4" /> Thanks — you&apos;re on the list for solar tips.
@@ -138,25 +181,27 @@ export default function AnimatedWaveFooter() {
                   setSubscribed(true);
                 }}
               >
-                <div className="space-y-2">
-                  <Label htmlFor="footer-email" className="text-white/70">
-                    Email
-                  </Label>
+                <Label htmlFor="footer-email" className="sr-only">
+                  Email
+                </Label>
+                {/* Input and button share one 48px pill: one field, one action. */}
+                <div className="relative max-w-sm">
                   <Input
                     id="footer-email"
-                    placeholder="Enter your email"
+                    placeholder="Your email for solar tips"
                     type="email"
+                    autoComplete="email"
                     required
-                    className="h-12 rounded-full border-white/15 bg-white/5 px-5 text-white ring-offset-night backdrop-blur-xs placeholder:text-white/40 focus-visible:ring-sun"
+                    className="h-12 rounded-full border-white/15 bg-white/5 pl-5 pr-36 text-white ring-offset-night backdrop-blur-xs placeholder:text-white/40 focus-visible:ring-sun"
                   />
+                  <button
+                    type="submit"
+                    className="group btn absolute right-1 top-1 h-10 bg-sun px-4 text-sm text-night hover:bg-white"
+                  >
+                    Subscribe
+                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                  </button>
                 </div>
-                <Button
-                  type="submit"
-                  className="group h-12 w-full rounded-full bg-sun font-semibold text-night ring-offset-night hover:bg-white focus-visible:ring-sun"
-                >
-                  Subscribe
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Button>
               </form>
             )}
           </div>
@@ -229,7 +274,7 @@ export default function AnimatedWaveFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-8 text-sm text-white/45 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-white/45 sm:flex-row">
           <p>
             © {new Date().getFullYear()} LifeEnergy · A concept site, all company details are fictional.
             {site.builtBy.name && (
