@@ -22,14 +22,16 @@ const d = (ms: number) => ({ '--d': ms }) as CSSProperties;
 
 export default function HeroSection() {
   return (
-    <section className="px-3 pt-2 sm:px-4">
-      <div className="hero-sky relative isolate h-[max(960px,calc(100svh-5rem))] overflow-clip rounded-[2rem] text-white sm:h-[max(700px,calc(100svh-6rem))] lg:max-h-[940px]">
+    // Full-screen and full-bleed: it sits under the (fixed) navbar on the home page.
+    <section className="relative z-[1]">
+      <div className="hero-sky relative isolate h-[max(1000px,100svh)] overflow-clip rounded-b-[2.5rem] text-white sm:h-[max(760px,100svh)]">
         {/* 3D sunrise; the CSS gradient on .hero-sky shows until it loads (or if WebGL is unavailable). */}
         <HeroScene className="absolute inset-0 -z-10" />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_23_18/0.75)_0%,rgb(11_23_18/0.35)_55%,transparent_70%)] sm:bg-[linear-gradient(100deg,rgb(11_23_18/0.78)_0%,rgb(11_23_18/0.35)_45%,transparent_70%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-night/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night/60 to-transparent" />
 
-        <div className="hero-content flex h-full flex-col justify-between px-6 pb-4 pt-14 sm:px-12 sm:pb-6 sm:pt-20 lg:pt-24">
+        <div className="hero-content mx-auto flex h-full max-w-[90rem] flex-col justify-between px-6 pb-6 pt-32 sm:px-12 sm:pb-8 sm:pt-36 lg:pt-40">
           <div className="max-w-3xl">
             <div
               className="hero-in inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-1.5 pr-4 backdrop-blur-md"
@@ -89,7 +91,7 @@ export default function HeroSection() {
           </div>
 
           {/* Floating cards over the sky (large screens) */}
-          <div className="pointer-events-none absolute right-10 top-28 hidden flex-col items-end gap-4 xl:flex">
+          <div className="pointer-events-none absolute right-12 top-44 hidden flex-col items-end gap-4 xl:flex">
             <div className="hero-in" style={d(1350)}>
               <div className="hero-float flex items-center gap-2 rounded-full border border-white/15 bg-night/40 px-4 py-2 text-sm font-medium backdrop-blur-md">
                 <span className="relative flex h-2 w-2">

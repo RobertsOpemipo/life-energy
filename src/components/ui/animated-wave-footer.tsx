@@ -51,14 +51,48 @@ function Wave({
   return <path d={d} fill="currentColor" className={className} />;
 }
 
+// Deterministic star field (same on server and client), kept to the upper part of the footer.
+const stars = Array.from({ length: 46 }, (_, i) => {
+  const rand = (n: number) => {
+    const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  return {
+    x: Math.round(rand(1) * 1000) / 10,
+    y: Math.round(rand(2) * 550) / 10,
+    r: rand(3) > 0.85 ? 3 : rand(3) > 0.5 ? 2 : 1.5,
+    o: Math.round((0.35 + rand(4) * 0.55) * 100) / 100,
+    tw: Math.round((3 + rand(5) * 4) * 10) / 10,
+    td: -Math.round(rand(6) * 60) / 10,
+  };
+});
+
 export default function AnimatedWaveFooter() {
   const pathname = usePathname();
   const [subscribed, setSubscribed] = React.useState(false);
 
   return (
     <footer className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-b from-forest to-night pt-20 text-white dark:border dark:border-white/10">
-      {/* Sun glow */}
-      <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-sun/20 blur-3xl" />
+      {/* Night sky: the end of the solar day that the home page follows. */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        {stars.map((st, i) => (
+          <span
+            key={i}
+            className="night-star absolute rounded-full bg-white"
+            style={{
+              left: `${st.x}%`,
+              top: `${st.y}%`,
+              width: st.r,
+              height: st.r,
+              opacity: st.o,
+              ["--tw" as string]: `${st.tw}s`,
+              ["--td" as string]: `${st.td}s`,
+            }}
+          />
+        ))}
+        {/* Crescent moon */}
+        <div className="absolute right-[8%] top-10 h-16 w-16 rounded-full shadow-[inset_-14px_6px_0_0_#f3ecd2] [filter:drop-shadow(0_0_24px_rgb(243_236_210/0.35))] sm:h-20 sm:w-20 sm:shadow-[inset_-18px_8px_0_0_#f3ecd2]" />
+      </div>
 
       {/* Animated waves */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] overflow-hidden" aria-hidden>
