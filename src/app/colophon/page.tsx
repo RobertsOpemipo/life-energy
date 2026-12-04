@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 const highlights: { icon: LucideIcon; title: string; body: string; href: string; cta: string }[] = [
   {
     icon: Box,
-    title: '3D solar planner',
-    body: 'A three.js scene that adds panels as you drag the sliders. It loads only when needed, pauses when off-screen and cleans up after itself.',
+    title: 'Two 3D scenes',
+    body: 'A sunrise over an instanced solar farm in the hero, and a planner that adds panels as you drag the sliders. Both load lazily and pause off-screen.',
     href: '/#planner',
     cta: 'Try the planner',
   },
