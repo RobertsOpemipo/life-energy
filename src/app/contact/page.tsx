@@ -6,7 +6,11 @@ import ContactForm from '@/components/ContactForm';
 import { site } from '@/lib/site';
 import PageTransition from '@/components/ui/PageTransition';
 
-export const metadata: Metadata = { title: 'Contact' };
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    "Tell us about your property and energy needs, and we'll get back to you within one business day.",
+};
 
 const details = [
   { icon: PhoneCall, label: 'Phone', value: site.phone, href: site.phoneHref },

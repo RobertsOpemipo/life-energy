@@ -12,7 +12,7 @@ const features = [
 
 export default function WhyUsSection() {
   return (
-    <section className="px-3 sm:px-4">
+    <section id="planner" className="scroll-mt-24 px-3 sm:px-4">
       <div className="relative overflow-hidden rounded-[2rem] bg-forest px-6 py-20 text-white dark:border dark:border-white/10 sm:px-12 sm:py-28">
         <div className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-leaf/30 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">

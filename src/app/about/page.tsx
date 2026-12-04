@@ -7,7 +7,11 @@ import StatCounter from '@/components/StatCounter';
 import { images, stats } from '@/lib/site';
 import PageTransition from '@/components/ui/PageTransition';
 
-export const metadata: Metadata = { title: 'About us' };
+export const metadata: Metadata = {
+  title: 'About us',
+  description:
+    'How a small team of engineers and installers set out to make going solar straightforward.',
+};
 
 export default function AboutPage() {
   return (

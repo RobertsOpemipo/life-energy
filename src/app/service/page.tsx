@@ -7,7 +7,11 @@ import FaqSection from '@/components/FaqSection';
 import { services } from '@/lib/site';
 import PageTransition from '@/components/ui/PageTransition';
 
-export const metadata: Metadata = { title: 'Services' };
+export const metadata: Metadata = {
+  title: 'Services',
+  description:
+    'Residential and commercial solar, battery storage, and ongoing maintenance and monitoring.',
+};
 
 export default function ServicePage() {
   return (

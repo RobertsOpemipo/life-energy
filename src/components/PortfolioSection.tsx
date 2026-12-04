@@ -1,6 +1,8 @@
-import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
+import ProjectCard from '@/components/ProjectCard';
 import { projects } from '@/lib/site';
 
 const layout = [
@@ -14,7 +16,7 @@ const layout = [
 export default function PortfolioSection() {
   return (
     <section className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           eyebrow="Our portfolio"
           title={
@@ -23,29 +25,25 @@ export default function PortfolioSection() {
             </>
           }
         />
+        <Link
+          href="/projects"
+          transitionTypes={['nav-forward']}
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-cream lg:self-auto"
+        >
+          All case studies
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
       </div>
 
       {/* Mobile: swipeable row · Desktop: bento grid */}
       <div className="no-scrollbar mx-auto mt-14 flex max-w-7xl snap-x snap-mandatory gap-4 overflow-x-auto px-4 sm:px-8 md:grid md:auto-rows-[260px] md:grid-cols-4 md:overflow-visible">
-        {projects.map((p, i) => (
+        {projects.slice(0, 5).map((p, i) => (
           <Reveal
-            key={p.title}
+            key={p.slug}
             delay={i * 80}
-            className={`group relative h-96 w-[82vw] shrink-0 snap-center overflow-hidden rounded-3xl bg-sand md:h-auto md:w-auto ${layout[i]}`}
+            className={`h-96 w-[82vw] shrink-0 snap-center md:h-auto md:w-auto ${layout[i]}`}
           >
-            <Image
-              src={p.img}
-              placeholder="blur"
-              alt={p.title}
-              fill
-              sizes="(min-width: 768px) 50vw, 82vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent opacity-90 transition-opacity md:opacity-0 md:group-hover:opacity-100" />
-            <div className="absolute inset-x-5 bottom-5 text-white transition-all md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-              <p className="text-xs font-medium uppercase tracking-widest text-sun">{p.location}</p>
-              <p className="mt-1 text-lg font-semibold">{p.title}</p>
-            </div>
+            <ProjectCard project={p} sizes={i === 0 ? '(min-width: 768px) 50vw, 82vw' : '(min-width: 768px) 25vw, 82vw'} />
           </Reveal>
         ))}
       </div>
