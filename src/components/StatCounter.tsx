@@ -5,7 +5,7 @@ import type { Stat } from '@/lib/site';
 export default function StatCounter({ stat }: { stat: Stat }) {
   return (
     <span className="arc arc-inherit contents">
-      <AnimatedCounter value={stat.value} decimals={stat.decimals ?? 0} suffix={stat.suffix} animateOnView />
+      <AnimatedCounter value={stat.value} decimals={stat.decimals ?? 0} prefix={stat.prefix} suffix={stat.suffix} animateOnView />
     </span>
   );
 }

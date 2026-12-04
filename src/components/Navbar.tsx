@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { PhoneCall, Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
 import ThemeToggle from '@/components/ThemeToggle';
-import { navLinks, navTransition, site } from '@/lib/site';
+import { navIndex, navLinks, navTransition, site } from '@/lib/site';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -49,8 +49,8 @@ export default function Navbar() {
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1 rounded-full bg-ink/[0.04] p-1">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
+            {navLinks.map((link, i) => {
+              const active = navIndex(pathname) === i;
               return (
                 <Link
                   key={link.href}
@@ -102,8 +102,8 @@ export default function Navbar() {
         {open && (
           <div className="lg:hidden border-t border-ink/5 px-4 pb-5 pt-3">
             <nav className="flex flex-col">
-              {navLinks.map((link) => {
-                const active = pathname === link.href;
+              {navLinks.map((link, i) => {
+                const active = navIndex(pathname) === i;
                 return (
                   <Link
                     key={link.href}

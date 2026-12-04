@@ -5,7 +5,11 @@ import { ArticleCard } from '@/components/BlogArticlesSection';
 import { articles } from '@/lib/site';
 import PageTransition from '@/components/ui/PageTransition';
 
-export const metadata: Metadata = { title: 'Blog' };
+export const metadata: Metadata = {
+  title: 'Blog',
+  description:
+    'Guides, news and practical advice on making the most of solar energy.',
+};
 
 export default function BlogPage() {
   return (

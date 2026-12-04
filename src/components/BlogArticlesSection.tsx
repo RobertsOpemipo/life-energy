@@ -1,22 +1,27 @@
+import { ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
-import { articles } from '@/lib/site';
+import { articles, type Article } from '@/lib/site';
 
-export function ArticleCard({ item }: { item: (typeof articles)[number] }) {
+export function ArticleCard({ item }: { item: Article }) {
   return (
-    <Link href="/blog" className="group flex h-full flex-col">
+    <Link href={`/blog/${item.slug}`} className="group flex h-full flex-col">
       <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sand">
-        <Image
-          src={item.img}
-          placeholder="blur"
-          alt=""
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        <ViewTransition name={`article-${item.slug}`} share="morph" default="none">
+          <div className="absolute inset-0 overflow-hidden rounded-3xl">
+            <Image
+              src={item.img}
+              placeholder="blur"
+              alt=""
+              fill
+              sizes="(min-width: 768px) 33vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          </div>
+        </ViewTransition>
         <span className="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 text-xs font-medium backdrop-blur">
           {item.tag}
         </span>
@@ -30,6 +35,7 @@ export function ArticleCard({ item }: { item: (typeof articles)[number] }) {
         <span className="transition-colors group-hover:text-leaf">{item.title}</span>
         <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-ink/30 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-leaf" />
       </h3>
+      <p className="mt-2 text-ink/60 leading-relaxed">{item.excerpt}</p>
     </Link>
   );
 }

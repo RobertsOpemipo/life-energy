@@ -17,6 +17,7 @@ import {
   MapPin,
   Check,
   ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import { navLinks, navTransition, services, site } from "@/lib/site";
 
@@ -195,8 +196,24 @@ export default function AnimatedWaveFooter() {
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-8 text-sm text-white/45 sm:flex-row">
-          <p>© {new Date().getFullYear()} LifeEnergy. All rights reserved.</p>
-          <p>Powered by the sun ☀</p>
+          <p>
+            © {new Date().getFullYear()} LifeEnergy · A concept site, all company details are fictional.
+            {site.builtBy.name && (
+              <>
+                {' '}Built by{' '}
+                {site.builtBy.url ? (
+                  <a href={site.builtBy.url} className="text-white/75 hover:text-sun">{site.builtBy.name}</a>
+                ) : (
+                  site.builtBy.name
+                )}
+                .
+              </>
+            )}
+          </p>
+          <Link href="/colophon" className="group inline-flex items-center gap-1.5 text-white/75 transition-colors hover:text-sun">
+            How it&apos;s built
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </div>
     </footer>
