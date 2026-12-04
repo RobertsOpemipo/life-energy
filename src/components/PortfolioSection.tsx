@@ -35,6 +35,7 @@ export default function PortfolioSection() {
           >
             <Image
               src={p.img}
+              placeholder="blur"
               alt={p.title}
               fill
               sizes="(min-width: 768px) 50vw, 82vw"

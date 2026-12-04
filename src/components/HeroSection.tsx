@@ -7,11 +7,7 @@ import StatCounter from '@/components/StatCounter';
 import { Accent } from '@/components/ui/SectionHeading';
 import { images, stats } from '@/lib/site';
 
-const avatars = [
-  'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150',
-  'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=150',
-  'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150',
-];
+const avatars = [images.avatar1, images.avatar2, images.avatar3];
 
 function HeroTitle() {
   return (
@@ -19,7 +15,7 @@ function HeroTitle() {
       <div className="inline-flex items-center gap-3 rounded-full border border-ink/10 bg-surface py-1.5 pl-1.5 pr-4 shadow-sm">
         <div className="flex -space-x-2">
           {avatars.map((src) => (
-            <div key={src} className="relative h-7 w-7 overflow-hidden rounded-full bg-sand ring-2 ring-surface">
+            <div key={src.src} className="relative h-7 w-7 overflow-hidden rounded-full bg-sand ring-2 ring-surface">
               <Image src={src} alt="" fill sizes="28px" className="object-cover" />
             </div>
           ))}
@@ -76,6 +72,7 @@ export default function HeroSection() {
             alt="Engineer in a hard hat inspecting a large solar panel array"
             fill
             priority
+            placeholder="blur"
             sizes="(min-width: 1024px) 1024px, 100vw"
             className="object-cover"
             draggable={false}

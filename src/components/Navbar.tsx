@@ -6,12 +6,25 @@ import { usePathname } from 'next/navigation';
 import { PhoneCall, Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
 import ThemeToggle from '@/components/ThemeToggle';
-import { navLinks, site } from '@/lib/site';
+import { navLinks, navTransition, site } from '@/lib/site';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  // Each link slides the next page in from the side it sits on in the menu. Clicking the page
+  // you're already on glides back to the top instead of reloading it.
+  const linkProps = (href: string, close = false) => ({
+    transitionTypes: navTransition(pathname, href),
+    onClick: (e: React.MouseEvent) => {
+      if (close) setOpen(false);
+      if (href === pathname) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -30,7 +43,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="LifeEnergy home">
+          <Link href="/" {...linkProps('/')} className="flex items-center gap-2.5 shrink-0 group" aria-label="LifeEnergy home">
             <BrandLogo size="md" className="transition-transform group-hover:rotate-[-6deg]" />
             <span className="text-xl font-semibold tracking-tight text-ink">LifeEnergy</span>
           </Link>
@@ -42,6 +55,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  {...linkProps(link.href)}
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                     active ? 'bg-surface text-ink shadow-sm' : 'text-ink/65 hover:text-ink'
@@ -64,6 +78,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/contact"
+              {...linkProps('/contact')}
               className="group flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-leaf hover:text-white"
             >
               Get a quote
@@ -93,7 +108,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    {...linkProps(link.href, true)}
                     className={`rounded-xl px-3 py-3 text-lg font-medium ${
                       active ? 'bg-mint text-leaf' : 'text-ink hover:bg-ink/5'
                     }`}
@@ -112,7 +127,7 @@ export default function Navbar() {
               </a>
               <Link
                 href="/contact"
-                onClick={() => setOpen(false)}
+                {...linkProps('/contact', true)}
                 className="flex items-center justify-center gap-1.5 rounded-xl bg-ink py-3 text-sm font-medium text-cream"
               >
                 Get a quote <ArrowUpRight className="h-4 w-4" />

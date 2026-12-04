@@ -2,6 +2,7 @@
 import React from "react";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import Image from "next/image";
+import { images } from "@/lib/site";
 
 export function HeroScrollDemo() {
   return (
@@ -19,7 +20,7 @@ export function HeroScrollDemo() {
         }
       >
         <Image
-          src="https://images.pexels.com/photos/9875414/pexels-photo-9875414.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          src={images.rooftopCarry}
           alt="Installer carrying a solar panel up to a house roof"
           height={720}
           width={1400}

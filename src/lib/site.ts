@@ -1,4 +1,25 @@
 import { Home, Building2, BatteryCharging, Wrench, type LucideIcon } from 'lucide-react';
+import type { StaticImageData } from 'next/image';
+import heroImg from '@/assets/photos/hero-engineer-array.jpg';
+import rooftopCarryImg from '@/assets/photos/rooftop-carry.jpg';
+import rooftopInstallImg from '@/assets/photos/rooftop-install.jpg';
+import rooftopPanelImg from '@/assets/photos/rooftop-panel.jpg';
+import rooftopStandingImg from '@/assets/photos/rooftop-standing.jpg';
+import houseInstallImg from '@/assets/photos/house-install.jpg';
+import engineerTabletImg from '@/assets/photos/engineer-tablet.jpg';
+import crewImg from '@/assets/photos/crew-flat-roof.jpg';
+import technicianImg from '@/assets/photos/technician-panels.jpg';
+import workerPanelsImg from '@/assets/photos/worker-panels.jpg';
+import workerCheckImg from '@/assets/photos/worker-check.jpg';
+import frameDetailImg from '@/assets/photos/frame-detail.jpg';
+import panelCloseupImg from '@/assets/photos/panel-closeup.jpg';
+import panelsSkyImg from '@/assets/photos/panels-sky.jpg';
+import solarFarmImg from '@/assets/photos/solar-farm.jpg';
+import snowFarmImg from '@/assets/photos/snow-farm.jpg';
+import avatar1Img from '@/assets/photos/avatar-1.jpg';
+import avatar2Img from '@/assets/photos/avatar-2.jpg';
+import avatar3Img from '@/assets/photos/avatar-3.jpg';
+import supportAgentImg from '@/assets/photos/support-agent.jpg';
 
 export const site = {
   name: 'LifeEnergy',
@@ -18,27 +39,32 @@ export const navLinks = [
   { name: 'Contact', href: '/contact' },
 ];
 
-const px = (id: number, w = 1200) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-
-// Every photo below was checked by eye; the comment says what it actually shows.
+/*
+ * Photos are stored in src/assets/photos and served by the site itself (not hotlinked from Pexels),
+ * so they always load and Next.js can resize them and add blurred placeholders.
+ * Sources: Pexels and Unsplash (free to use). Each comment says what the photo actually shows.
+ */
 export const images = {
-  hero: px(4254168, 2000), // engineer in a hard hat inspecting a large panel array
-  rooftopCarry: px(9875414), // installer carrying a panel up to a house roof
-  rooftopInstall: px(9875408), // installer fitting a panel on a tiled house roof
-  rooftopPanel: px(9875441), // installer holding a panel on a tiled roof
-  rooftopStanding: px(9875420), // installer standing on a roof with a panel
-  houseInstall: px(9875411), // installer placing a panel on a house roof edge
-  engineerTablet: px(4254170), // engineer with a tablet beside a solar array
-  crew: px(8853499), // crew installing panels on a flat roof
-  technician: px(8853502), // technician in a hard hat working on panels
-  workerPanels: px(8853505), // worker in hi-vis beside rows of panels
-  workerCheck: px(8853507), // worker in a hard hat checking a panel
-  frameDetail: px(8853500), // gloved hand fixing a panel frame
-  panelCloseup: px(8853509), // close-up of solar cells
-  panelsSky: px(356036), // panels under a blue sky with clouds
-  solarFarm: px(2800832), // aerial rows of a solar farm
-  snowFarm: px(433308), // solar farm in snow with a wind turbine
+  hero: heroImg, // engineer in a hard hat inspecting a large panel array
+  rooftopCarry: rooftopCarryImg, // installer carrying a panel up to a house roof
+  rooftopInstall: rooftopInstallImg, // installer fitting a panel on a tiled house roof
+  rooftopPanel: rooftopPanelImg, // installer holding a panel on a tiled roof
+  rooftopStanding: rooftopStandingImg, // installer standing on a roof with a panel
+  houseInstall: houseInstallImg, // installer placing a panel on a house roof edge
+  engineerTablet: engineerTabletImg, // engineer with a tablet beside a solar array
+  crew: crewImg, // crew installing panels on a flat roof
+  technician: technicianImg, // technician in a hard hat working on panels
+  workerPanels: workerPanelsImg, // worker in hi-vis beside rows of panels
+  workerCheck: workerCheckImg, // worker in a hard hat checking a panel
+  frameDetail: frameDetailImg, // gloved hand fixing a panel frame
+  panelCloseup: panelCloseupImg, // close-up of solar cells
+  panelsSky: panelsSkyImg, // panels under a blue sky with clouds
+  solarFarm: solarFarmImg, // aerial rows of a solar farm
+  snowFarm: snowFarmImg, // solar farm in snow with a wind turbine
+  avatar1: avatar1Img, // client portrait
+  avatar2: avatar2Img, // client portrait
+  avatar3: avatar3Img, // client portrait
+  supportAgent: supportAgentImg, // support team member
 };
 
 export type Stat = { value: number; decimals?: number; suffix: string; label: string };
@@ -50,7 +76,7 @@ export const stats: Stat[] = [
   { value: 93, suffix: '%', label: 'Positive feedback' },
 ];
 
-export type Service = { title: string; desc: string; img: string; icon: LucideIcon };
+export type Service = { title: string; desc: string; img: StaticImageData; icon: LucideIcon };
 
 export const services: Service[] = [
   {
@@ -122,3 +148,15 @@ export const articles = [
   { title: 'How solar panels convert sunlight into electricity', img: images.panelCloseup, tag: 'Solar', date: 'Oct 30, 2026', read: '7 min read' },
   { title: 'How geography affects your solar energy potential', img: images.snowFarm, tag: 'Guides', date: 'Oct 12, 2026', read: '4 min read' },
 ];
+
+/**
+ * Transition type for a link from the current page to `href`: pages further right in the
+ * menu slide in from the right, pages to the left slide in from the left.
+ */
+export function navTransition(from: string, href: string): string[] | undefined {
+  const order = navLinks.map((l) => l.href);
+  const a = order.indexOf(from);
+  const b = order.indexOf(href);
+  if (a === -1 || b === -1 || a === b) return undefined;
+  return [b > a ? 'nav-forward' : 'nav-back'];
+}
