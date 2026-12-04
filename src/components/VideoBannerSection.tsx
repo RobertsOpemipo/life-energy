@@ -14,10 +14,9 @@ export default function VideoBannerSection() {
           poster={images.solarFarm.src}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         >
-          <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-wind-turbines-in-a-field-under-a-clear-blue-sky-42418-large.mp4"
-            type="video/mp4"
-          />
+          {/* Self-hosted: rendered from the site's own photos (public/videos), so no third-party host can break it. */}
+          <source src="/videos/solar-banner.webm" type="video/webm" />
+          <source src="/videos/solar-banner.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-night/45" />
         <h2 className="relative max-w-4xl px-6 text-center text-4xl font-semibold tracking-tight leading-[1.02] text-white sm:text-7xl text-balance">

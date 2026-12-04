@@ -111,6 +111,7 @@ export default function ColophonPage() {
   return (
     <PageTransition>
       <PageHeader
+          time="22:00"
         eyebrow="Behind the build"
         title={
           <>

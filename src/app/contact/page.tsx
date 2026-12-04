@@ -23,6 +23,7 @@ export default function ContactPage() {
     <PageTransition>
       <>
         <PageHeader
+          time="17:00"
           eyebrow="Contact us"
           title={
             <>

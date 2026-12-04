@@ -20,6 +20,10 @@ import avatar1Img from '@/assets/photos/avatar-1.jpg';
 import avatar2Img from '@/assets/photos/avatar-2.jpg';
 import avatar3Img from '@/assets/photos/avatar-3.jpg';
 import supportAgentImg from '@/assets/photos/support-agent.jpg';
+import teamCeoImg from '@/assets/photos/team-ceo.jpg';
+import teamInstallsImg from '@/assets/photos/team-installs.jpg';
+import teamDesignImg from '@/assets/photos/team-design.jpg';
+import teamCommercialImg from '@/assets/photos/team-commercial.jpg';
 
 export const site = {
   name: 'LifeEnergy',
@@ -37,7 +41,7 @@ export const site = {
    * Who designed and built this concept site. Fill these in to credit yourself in the footer
    * and on the "How it's built" page; leave empty to hide the credit.
    */
-  builtBy: { name: '', url: '' },
+  builtBy: { name: 'Opemipo Roberts', url: '' },
 };
 
 export const navLinks = [
@@ -473,3 +477,26 @@ export function navTransition(from: string, href: string): string[] | undefined 
 export function navIndex(path: string): number {
   return navLinks.findIndex((l) => (l.href === '/' ? path === '/' : path === l.href || path.startsWith(l.href + '/')));
 }
+
+// About page. Fictional company history and team (photos: Pexels).
+export const milestones = [
+  { year: '2014', title: 'Two engineers and a van', text: 'Elena and Daniel start fitting rooftop systems on weekends, one family home at a time.' },
+  { year: '2017', title: 'Our first commercial roof', text: 'A 120 kW warehouse install turns into a dedicated commercial team.' },
+  { year: '2020', title: 'Batteries join the line-up', text: 'Home storage arrives, and we celebrate our 1,000th installed system.' },
+  { year: '2025', title: 'Harrow Valley', text: 'Our first utility-scale farm: 4.8 MW on grazing land, sheep included.' },
+  { year: '2026', title: '3,500 happy clients', text: 'Every system we have ever installed is now monitored around the clock.' },
+];
+
+export const values = [
+  { title: 'Straight answers', text: 'Fixed, itemised quotes and honest payback figures. No hard sell, no surprise extras.' },
+  { title: 'Engineered, not sold', text: 'An engineer designs every system around your roof and your usage, never a sales target.' },
+  { title: 'Here for decades', text: 'A 25-year workmanship warranty and monitoring that flags problems before you notice them.' },
+  { title: 'Leave it better', text: 'We recycle old panels, restore the land we build on and keep our vans electric.' },
+];
+
+export const team = [
+  { name: 'Elena Marsh', role: 'Co-founder & CEO', img: teamCeoImg, note: 'Still visits one install site every week.' },
+  { name: 'Daniel Osei', role: 'Co-founder, Installations', img: teamInstallsImg, note: 'Has stood on more than 2,000 roofs.' },
+  { name: 'Amara Bello', role: 'Lead design engineer', img: teamDesignImg, note: 'Turns shade maps into extra kilowatt-hours.' },
+  { name: 'Thomas Reed', role: 'Commercial director', img: teamCommercialImg, note: 'Runs the numbers until the payback adds up.' },
+];
