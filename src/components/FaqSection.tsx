@@ -25,10 +25,10 @@ export default function FaqSection() {
             />
             <a
               href={site.phoneHref}
-              className="group mt-8 inline-flex items-center gap-4 rounded-full border border-ink/10 bg-white py-2 pl-2 pr-6 transition hover:border-leaf"
+              className="group mt-8 inline-flex items-center gap-4 rounded-full border border-ink/10 bg-surface py-2 pl-2 pr-6 transition hover:border-leaf"
             >
               <div className="flex -space-x-2">
-                <div className="relative h-11 w-11 overflow-hidden rounded-full bg-sand ring-2 ring-white">
+                <div className="relative h-11 w-11 overflow-hidden rounded-full bg-sand ring-2 ring-surface">
                   <Image
                     src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80"
                     alt=""
@@ -37,7 +37,7 @@ export default function FaqSection() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-ember text-white ring-2 ring-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-ember text-white ring-2 ring-surface">
                   <PhoneCall className="h-4 w-4" />
                 </div>
               </div>

@@ -19,20 +19,20 @@ export default function FooterSection() {
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-sun px-6 py-14 sm:px-14 sm:py-20">
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/40 blur-3xl" />
         <div className="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-2xl text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.02] text-ink text-balance">
+          <h2 className="max-w-2xl text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.02] text-night text-balance">
             Let&apos;s talk about your <Accent>next solar</Accent> project.
           </h2>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-medium text-white transition hover:bg-forest"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-night px-7 py-4 text-base font-medium text-white transition hover:bg-forest"
             >
               Get started now
               <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
               href={site.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-4 text-base font-medium text-ink transition hover:bg-ink/5"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-night/20 px-6 py-4 text-base font-medium text-night transition hover:bg-night/5"
             >
               <PhoneCall className="h-4 w-4" /> {site.phone}
             </a>
@@ -41,7 +41,7 @@ export default function FooterSection() {
       </div>
 
       {/* Footer body */}
-      <div className="mx-auto mt-3 max-w-7xl rounded-[2rem] bg-ink px-6 pt-16 pb-8 sm:px-14 text-white">
+      <div className="mx-auto mt-3 max-w-7xl rounded-[2rem] bg-night px-6 pt-16 dark:border dark:border-white/10 pb-8 sm:px-14 text-white">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center gap-2.5">
@@ -108,7 +108,7 @@ export default function FooterSection() {
                 key={s.label}
                 href="#"
                 aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-xs font-semibold text-white/70 transition hover:border-sun hover:bg-sun hover:text-ink"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-xs font-semibold text-white/70 transition hover:border-sun hover:bg-sun hover:text-night"
               >
                 {s.short}
               </a>

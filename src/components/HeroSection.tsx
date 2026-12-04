@@ -23,8 +23,8 @@ export default function HeroSection() {
           sizes="100vw"
           className="-z-10 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/55 to-night/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/70 via-transparent to-transparent" />
 
         <div className="mx-auto flex min-h-[calc(100svh-6rem)] max-w-7xl flex-col justify-end px-6 pb-8 pt-28 sm:px-12 sm:pb-12 lg:min-h-[760px]">
           <div className="grid items-end gap-10 lg:grid-cols-12">
@@ -63,7 +63,7 @@ export default function HeroSection() {
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
                     href="/contact"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-semibold text-ink transition hover:bg-white"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-semibold text-night transition hover:bg-white"
                   >
                     Get started
                     <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -107,7 +107,7 @@ export default function HeroSection() {
 
           <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-xl md:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="bg-ink/30 px-5 py-6 sm:px-7">
+              <div key={s.label} className="bg-night/30 px-5 py-6 sm:px-7">
                 <dt className="text-sm text-white/55">{s.label}</dt>
                 <dd className="mt-1 text-3xl sm:text-4xl font-semibold tracking-tight">{s.value}</dd>
               </div>

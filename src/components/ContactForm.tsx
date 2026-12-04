@@ -4,14 +4,14 @@ import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 const field =
-  'w-full rounded-2xl border border-ink/10 bg-cream/60 px-5 py-4 text-base outline-none transition placeholder:text-ink/35 focus:border-leaf focus:bg-white';
+  'w-full rounded-2xl border border-ink/10 bg-cream/60 px-5 py-4 text-base outline-none transition placeholder:text-ink/35 focus:border-leaf focus:bg-surface';
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
 
   if (sent) {
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-ink/[0.07] bg-white p-12 text-center">
+      <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-ink/[0.07] bg-surface p-12 text-center">
         <CheckCircle2 className="h-12 w-12 text-leaf" />
         <h2 className="mt-5 text-2xl font-semibold">Thanks — message received.</h2>
         <p className="mt-2 text-ink/60">We&apos;ll be in touch within one business day.</p>
@@ -25,7 +25,7 @@ export default function ContactForm() {
         e.preventDefault();
         setSent(true);
       }}
-      className="grid gap-5 rounded-3xl border border-ink/[0.07] bg-white p-6 sm:grid-cols-2 sm:p-10"
+      className="grid gap-5 rounded-3xl border border-ink/[0.07] bg-surface p-6 sm:grid-cols-2 sm:p-10"
     >
       <div>
         <label htmlFor="name" className="mb-2 block text-sm font-medium">Your name</label>
@@ -49,7 +49,7 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 font-medium text-white transition hover:bg-leaf sm:col-span-2 sm:justify-self-start"
+        className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 font-medium text-cream transition hover:bg-leaf hover:text-white sm:col-span-2 sm:justify-self-start"
       >
         Send message
         <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

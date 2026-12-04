@@ -27,7 +27,7 @@ export default function NewsletterForm() {
       <button
         type="submit"
         aria-label="Subscribe"
-        className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-ink transition hover:bg-white"
+        className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-night transition hover:bg-white"
       >
         {done ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </button>

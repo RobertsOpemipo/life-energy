@@ -40,7 +40,7 @@ export default function PortfolioSection() {
               sizes="(min-width: 768px) 50vw, 82vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-90 transition-opacity md:opacity-0 md:group-hover:opacity-100" />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent opacity-90 transition-opacity md:opacity-0 md:group-hover:opacity-100" />
             <div className="absolute inset-x-5 bottom-5 text-white transition-all md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <p className="text-xs font-medium uppercase tracking-widest text-sun">{p.location}</p>
               <p className="mt-1 text-lg font-semibold">{p.title}</p>

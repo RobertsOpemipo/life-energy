@@ -3,6 +3,7 @@ import { Geist, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import FooterSection from '@/components/FooterSection';
+import { themeScript } from '@/components/ThemeToggle';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 const serif = Instrument_Serif({
@@ -22,8 +23,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${serif.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${geist.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-cream font-sans text-ink antialiased">
         <Navbar />
         <main>{children}</main>
         <FooterSection />

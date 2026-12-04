@@ -16,7 +16,7 @@ export function ArticleCard({ item }: { item: (typeof articles)[number] }) {
           sizes="(min-width: 768px) 33vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 text-xs font-medium backdrop-blur">
           {item.tag}
         </span>
       </div>
@@ -48,7 +48,7 @@ export default function BlogArticlesSection() {
           />
           <Link
             href="/blog"
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-white lg:self-auto"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-cream lg:self-auto"
           >
             View all posts
             <ArrowUpRight className="h-4 w-4" />

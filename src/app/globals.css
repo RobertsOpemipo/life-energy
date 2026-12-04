@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-serif), ui-serif, Georgia, serif;
 
+  /* Semantic colours: flip between light and dark mode (see .dark below) */
   --color-ink: #0e1d16;
+  --color-surface: #ffffff;
+  /* Fixed colours: identical in both modes */
+  --color-night: #0e1d16;
   --color-forest: #0f3325;
   --color-leaf: #1f8a5b;
   --color-leaf-dark: #18714a;
@@ -24,6 +30,24 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-ink: #edf2ee;
+  --color-surface: #13211b;
+  --color-cream: #0a130f;
+  --color-sand: #1b2b24;
+  --color-mint: #173a2b;
+  --color-leaf: #34a873;
+  --color-forest: #0f2e22;
+}
+
+/* Smooth colour change when switching theme */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease !important;
 }
 
 body {
@@ -34,7 +58,7 @@ body {
 
 ::selection {
   background: var(--color-sun);
-  color: var(--color-ink);
+  color: var(--color-night);
 }
 
 /* Scroll-reveal */

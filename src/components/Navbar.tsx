@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PhoneCall, Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import ThemeToggle from '@/components/ThemeToggle';
 import { navLinks, site } from '@/lib/site';
 
 export default function Navbar() {
@@ -24,7 +25,7 @@ export default function Navbar() {
       <div
         className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
           scrolled || open
-            ? 'border-ink/5 bg-white/80 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl'
+            ? 'border-ink/5 bg-surface/80 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl'
             : 'border-transparent bg-transparent'
         }`}
       >
@@ -43,7 +44,7 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                    active ? 'bg-white text-ink shadow-sm' : 'text-ink/65 hover:text-ink'
+                    active ? 'bg-surface text-ink shadow-sm' : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   {link.name}
@@ -53,6 +54,7 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden sm:flex items-center gap-2">
+            <ThemeToggle />
             <a
               href={site.phoneHref}
               className="hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink transition-colors"
@@ -62,13 +64,15 @@ export default function Navbar() {
             </a>
             <Link
               href="/contact"
-              className="group flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-leaf"
+              className="group flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-leaf hover:text-white"
             >
               Get a quote
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
+          <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle className="sm:hidden" />
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -77,6 +81,7 @@ export default function Navbar() {
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
+          </div>
         </div>
 
         {open && (
@@ -90,7 +95,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className={`rounded-xl px-3 py-3 text-lg font-medium ${
-                      active ? 'bg-mint text-leaf-dark' : 'text-ink hover:bg-ink/5'
+                      active ? 'bg-mint text-leaf' : 'text-ink hover:bg-ink/5'
                     }`}
                   >
                     {link.name}
@@ -108,7 +113,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-ink py-3 text-sm font-medium text-white"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-ink py-3 text-sm font-medium text-cream"
               >
                 Get a quote <ArrowUpRight className="h-4 w-4" />
               </Link>

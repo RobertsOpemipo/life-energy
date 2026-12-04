@@ -26,7 +26,7 @@ export default function ServicePage() {
           {services.map((s, i) => {
             const Icon = s.icon;
             return (
-              <div key={s.title} className="grid items-center gap-6 rounded-3xl border border-ink/[0.07] bg-white p-3 md:grid-cols-2">
+              <div key={s.title} className="grid items-center gap-6 rounded-3xl border border-ink/[0.07] bg-surface p-3 md:grid-cols-2">
                 <div className={`relative h-64 overflow-hidden rounded-2xl bg-sand md:h-80 ${i % 2 ? 'md:order-2' : ''}`}>
                   <Image src={s.img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                 </div>

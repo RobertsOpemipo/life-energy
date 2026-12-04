@@ -42,11 +42,11 @@ export default function ContactPage() {
                 </>
               );
               return d.href ? (
-                <a key={d.label} href={d.href} className="flex items-center gap-4 rounded-2xl border border-ink/[0.07] bg-white p-5 transition hover:border-leaf">
+                <a key={d.label} href={d.href} className="flex items-center gap-4 rounded-2xl border border-ink/[0.07] bg-surface p-5 transition hover:border-leaf">
                   {inner}
                 </a>
               ) : (
-                <div key={d.label} className="flex items-center gap-4 rounded-2xl border border-ink/[0.07] bg-white p-5">
+                <div key={d.label} className="flex items-center gap-4 rounded-2xl border border-ink/[0.07] bg-surface p-5">
                   {inner}
                 </div>
               );

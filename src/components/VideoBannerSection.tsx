@@ -17,7 +17,7 @@ export default function VideoBannerSection() {
             type="video/mp4"
           />
         </video>
-        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 bg-night/45" />
         <h2 className="relative max-w-4xl px-6 text-center text-4xl font-semibold tracking-tight leading-[1.02] text-white sm:text-7xl text-balance">
           Discover independence through the <Accent>power of solar</Accent>
         </h2>

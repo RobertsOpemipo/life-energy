@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Reveal from '@/components/ui/Reveal';
+import TiltCard from '@/components/ui/TiltCard';
 import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
 import { steps } from '@/lib/site';
 
@@ -21,8 +22,9 @@ export default function WorkingStepsSection({ showHeading = true }: { showHeadin
 
         <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${showHeading ? 'mt-16' : ''}`}>
           {steps.map((s, i) => (
-            <Reveal key={s.num} delay={i * 100}>
-              <div className="group relative flex h-full flex-col rounded-3xl border border-ink/[0.07] bg-white p-3 transition hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgb(14_29_22/0.25)]">
+            <Reveal key={s.num} delay={i * 100} className="h-full">
+              <TiltCard className="rounded-3xl" max={5}>
+              <div className="group relative flex h-full flex-col rounded-3xl border border-ink/[0.07] bg-surface p-3 transition-shadow hover:shadow-[0_20px_50px_-20px_rgb(0_0_0/0.25)]">
                 <div className="relative h-44 overflow-hidden rounded-2xl bg-sand">
                   <Image
                     src={s.img}
@@ -38,6 +40,7 @@ export default function WorkingStepsSection({ showHeading = true }: { showHeadin
                   <p className="mt-2 text-sm leading-relaxed text-ink/60">{s.desc}</p>
                 </div>
               </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
