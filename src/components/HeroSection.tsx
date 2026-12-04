@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
+import { TextShimmer } from '@/components/arc/text-shimmer/text-shimmer';
+import StatCounter from '@/components/StatCounter';
 import { Accent } from '@/components/ui/SectionHeading';
 import { images, stats } from '@/lib/site';
 
@@ -71,7 +73,7 @@ export default function HeroSection() {
         <div className="relative h-full w-full overflow-hidden rounded-xl bg-forest text-white">
           <Image
             src={images.hero}
-            alt="Solar panels with wind turbines on the horizon"
+            alt="Engineer in a hard hat inspecting a large solar panel array"
             fill
             priority
             sizes="(min-width: 1024px) 1024px, 100vw"
@@ -86,7 +88,9 @@ export default function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sun" />
             </span>
-            Generating clean energy
+            <span className="arc contents [--text-shimmer-base:rgb(255_255_255/0.55)] [--text-shimmer-highlight:#fff]">
+              <TextShimmer duration={2.4}>Generating clean energy</TextShimmer>
+            </span>
           </div>
 
           {/* Coverage ring */}
@@ -119,7 +123,9 @@ export default function HeroSection() {
             {stats.map((s) => (
               <div key={s.label} className="bg-night/40 px-4 py-4 md:px-6 md:py-5">
                 <dt className="text-xs text-white/60 md:text-sm">{s.label}</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight md:text-4xl">{s.value}</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight md:text-4xl">
+                  <StatCounter stat={s} />
+                </dd>
               </div>
             ))}
           </dl>

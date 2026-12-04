@@ -1,31 +1,71 @@
 'use client';
 
-import { Moon, Sun } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
+import { ThemeSwitch, type Theme } from '@/components/arc/theme-switch/theme-switch';
 
 /** Inline script run before paint so the page never flashes the wrong theme. */
 export const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
-export default function ThemeToggle({ className = '' }: { className?: string }) {
-  const toggle = () => {
-    const root = document.documentElement;
-    root.classList.add('theme-transition');
-    const dark = root.classList.toggle('dark');
-    try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-    } catch {}
-    window.setTimeout(() => root.classList.remove('theme-transition'), 400);
-  };
+/** Reads the theme from the <html> class, so every toggle on the page stays in sync. */
+function useTheme(): Theme {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mo = new MutationObserver(onChange);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      return () => mo.disconnect();
+    },
+    () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'),
+    () => 'light'
+  );
+}
 
+function applyTheme(next: Theme) {
+  document.documentElement.classList.toggle('dark', next === 'dark');
+  try {
+    localStorage.setItem('theme', next);
+  } catch {}
+}
+
+/**
+ * Eclipse: the next appearance crosses the page as a disc that slides in from the
+ * toggle's side, like the moon passing in front of the sun.
+ */
+function runEclipse(next: Theme, trigger: HTMLElement) {
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!document.startViewTransition || reduce) {
+    // Fallback: a short colour cross-fade instead of the sweep.
+    root.classList.add('theme-transition');
+    applyTheme(next);
+    window.setTimeout(() => root.classList.remove('theme-transition'), 400);
+    return;
+  }
+
+  const rect = trigger.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  // A disc big enough to cover the viewport from the button's centre.
+  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  root.dataset.themeTransition = 'eclipse';
+  const transition = document.startViewTransition(() => applyTheme(next));
+  transition.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(${r}px at ${x + 2 * r}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 800, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    })
+    .catch(() => {});
+  transition.finished.finally(() => delete root.dataset.themeTransition);
+}
+
+export default function ThemeToggle({ className = '' }: { className?: string }) {
+  const theme = useTheme();
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label="Toggle light and dark mode"
-      title="Toggle light and dark mode"
-      className={`relative flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 text-ink transition hover:bg-ink/5 ${className}`}
-    >
-      <Sun className="h-[18px] w-[18px] transition-all duration-300 dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-all duration-300 dark:rotate-0 dark:scale-100" />
-    </button>
+    <span className={`arc ${className}`}>
+      <ThemeSwitch theme={theme} variant="eclipse" iconOnly onThemeChange={(next, _variant, trigger) => runEclipse(next, trigger)} />
+    </span>
   );
 }

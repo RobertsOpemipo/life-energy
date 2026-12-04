@@ -54,7 +54,7 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden sm:flex items-center gap-2">
-            <ThemeToggle />
+            <ThemeToggle className="flex" />
             <a
               href={site.phoneHref}
               className="hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink transition-colors"
@@ -72,7 +72,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
-          <ThemeToggle className="sm:hidden" />
+          <ThemeToggle className="flex sm:hidden" />
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}

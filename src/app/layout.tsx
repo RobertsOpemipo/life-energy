@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Instrument_Serif } from 'next/font/google';
+import '@/components/arc/foundation.css';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import FooterSection from '@/components/FooterSection';

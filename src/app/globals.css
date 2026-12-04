@@ -117,35 +117,50 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Range input styling */
-.range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(to right, var(--color-sun) var(--fill), rgb(255 255 255 / 0.15) var(--fill));
-  outline: none;
+/* ------------------------------------------------------------------ */
+/* Arc components (src/components/arc): LifeEnergy brand on top of the */
+/* scoped Arc tokens in src/components/arc/foundation.css.             */
+/* ------------------------------------------------------------------ */
+.arc {
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --accent: var(--color-leaf);
+  --accent-strong: var(--color-leaf-dark);
+  --accent-subtle: color-mix(in oklab, var(--color-leaf) 13%, transparent);
+  --accent-foreground: #ffffff;
+  --control-on: var(--color-leaf);
+  --control-fill: var(--color-sun);
+  --control-thumb-on: #ffffff;
+  --control-glyph: #ffffff;
 }
-.range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #fff;
-  border: 5px solid var(--color-sun);
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+:is(.dark .arc, .arc[data-theme="dark"]) {
+  --accent: #53dca6;
+  --accent-strong: #93efd0;
+  --accent-subtle: rgb(52 168 115 / 0.22);
+  --control-on: var(--color-leaf);
+  --control-fill: var(--color-sun);
 }
-.range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #fff;
-  border: 5px solid var(--color-sun);
-  cursor: pointer;
+/* Let an Arc number or label take the size, colour and weight of the text around it. */
+.arc-inherit {
+  --foreground: currentColor;
+  --text-3xl: 1em;
+  --tracking-display: inherit;
 }
-.range:focus-visible {
-  outline: 2px solid var(--color-sun);
-  outline-offset: 6px;
+/* Arc controls placed on the always-dark green panels. */
+.arc-on-forest {
+  --foreground: #ffffff;
+  --text-secondary: rgb(255 255 255 / 0.7);
+  --text-muted: rgb(255 255 255 / 0.5);
+  --control-track: rgb(255 255 255 / 0.14);
+  --control-track-hover: rgb(255 255 255 / 0.2);
+}
+
+/* Eclipse theme change: the new appearance slides across the page as a disc (see ThemeToggle). */
+html[data-theme-transition="eclipse"]::view-transition-old(root),
+html[data-theme-transition="eclipse"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-transition="eclipse"]::view-transition-new(root) {
+  z-index: 2;
 }

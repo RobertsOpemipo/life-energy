@@ -3,6 +3,7 @@ import Image from 'next/image';
 import PageHeader from '@/components/ui/PageHeader';
 import { Accent } from '@/components/ui/SectionHeading';
 import WhyUsSection from '@/components/WhyUsSection';
+import StatCounter from '@/components/StatCounter';
 import { images, stats } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'About us' };
@@ -23,7 +24,7 @@ export default function AboutPage() {
       <section className="px-4 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative h-[420px] overflow-hidden rounded-3xl bg-sand sm:h-[520px]">
-            <Image src={images.roofCrew} alt="LifeEnergy crew installing panels" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src={images.crew} alt="Installation crew fitting solar panels on a flat roof" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-balance">
@@ -36,7 +37,9 @@ export default function AboutPage() {
             <dl className="mt-10 grid grid-cols-2 gap-6">
               {stats.map((s) => (
                 <div key={s.label} className="border-t border-ink/10 pt-4">
-                  <dd className="text-4xl font-semibold tracking-tight">{s.value}</dd>
+                  <dd className="text-4xl font-semibold tracking-tight">
+                    <StatCounter stat={s} />
+                  </dd>
                   <dt className="mt-1 text-sm text-ink/55">{s.label}</dt>
                 </div>
               ))}

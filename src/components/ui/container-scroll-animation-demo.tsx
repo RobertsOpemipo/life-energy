@@ -20,7 +20,7 @@ export function HeroScrollDemo() {
       >
         <Image
           src="https://images.pexels.com/photos/9875414/pexels-photo-9875414.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="Solar panels with wind turbines"
+          alt="Installer carrying a solar panel up to a house roof"
           height={720}
           width={1400}
           className="mx-auto rounded-2xl object-cover h-full object-left-top"
