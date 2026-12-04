@@ -33,22 +33,38 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // On the home page the bar floats over the full-screen hero: transparent with white text at
+  // the top, then it tightens into a frosted-glass pill once you start scrolling.
+  const home = pathname === '/';
+  const overlay = home && !scrolled && !open;
+  const glass = scrolled || open;
+
   return (
-    <header className="sticky top-0 z-50 px-3 sm:px-4 pt-3">
+    <header className={`${home ? 'fixed inset-x-0' : 'sticky'} top-0 z-50 px-3 pt-3 sm:px-4`}>
       <div
-        className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
-          scrolled || open
-            ? 'border-ink/5 bg-surface/80 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl'
-            : 'border-transparent bg-transparent'
+        className={`mx-auto border transition-[max-width,background-color,border-color,box-shadow,border-radius] duration-500 ease-out ${
+          glass
+            ? `glass-nav ${open ? 'max-w-7xl rounded-2xl' : 'max-w-6xl rounded-[1.4rem]'}`
+            : 'max-w-7xl rounded-2xl border-transparent bg-transparent'
         }`}
       >
-        <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+        <div
+          className={`flex items-center justify-between gap-4 px-4 transition-[padding] duration-500 sm:px-5 ${
+            glass && !open ? 'py-2' : 'py-3'
+          }`}
+        >
           <Link href="/" {...linkProps('/')} className="flex items-center gap-2.5 shrink-0 group" aria-label="LifeEnergy home">
             <BrandLogo size="md" className="transition-transform group-hover:rotate-[-6deg]" />
-            <span className="text-xl font-semibold tracking-tight text-ink">LifeEnergy</span>
+            <span className={`text-xl font-semibold tracking-tight transition-colors ${overlay ? 'text-white' : 'text-ink'}`}>
+              LifeEnergy
+            </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 rounded-full bg-ink/[0.04] p-1">
+          <nav
+            className={`hidden lg:flex items-center gap-1 rounded-full p-1 transition-colors ${
+              overlay ? 'bg-white/10 backdrop-blur-md' : 'bg-ink/[0.04]'
+            }`}
+          >
             {navLinks.map((link, i) => {
               const active = navIndex(pathname) === i;
               return (
@@ -58,7 +74,13 @@ export default function Navbar() {
                   {...linkProps(link.href)}
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                    active ? 'bg-surface text-ink shadow-sm' : 'text-ink/65 hover:text-ink'
+                    active
+                      ? overlay
+                        ? 'bg-white text-night shadow-sm'
+                        : 'bg-surface text-ink shadow-sm'
+                      : overlay
+                        ? 'text-white/75 hover:text-white'
+                        : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   {link.name}
@@ -71,15 +93,19 @@ export default function Navbar() {
             <ThemeToggle className="flex" />
             <a
               href={site.phoneHref}
-              className="hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink transition-colors"
+              className={`hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                overlay ? 'text-white/80 hover:text-white' : 'text-ink/70 hover:text-ink'
+              }`}
             >
-              <PhoneCall className="h-4 w-4 text-leaf" />
+              <PhoneCall className={`h-4 w-4 ${overlay ? 'text-sun' : 'text-leaf'}`} />
               {site.phone}
             </a>
             <Link
               href="/contact"
               {...linkProps('/contact')}
-              className="group flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-leaf hover:text-white"
+              className={`group flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                overlay ? 'bg-white text-night hover:bg-sun' : 'bg-ink text-cream hover:bg-leaf hover:text-white'
+              }`}
             >
               Get a quote
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -92,7 +118,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="lg:hidden rounded-xl p-2 text-ink hover:bg-ink/5 transition"
+            className={`lg:hidden rounded-xl p-2 transition ${overlay ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'}`}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

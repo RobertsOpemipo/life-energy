@@ -269,3 +269,34 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
   .hero-in, .hero-word > span, .hero-float, .hero-content { animation: none; }
   .hero-ring { animation: none; stroke-dasharray: 75 100; }
 }
+
+/* ---------- Home: the sun's journey behind the sections ---------- */
+.sun-glow { background: radial-gradient(closest-side, rgb(var(--sun) / 0.5), rgb(var(--sun) / 0.16) 55%, transparent); }
+.sun-rays { opacity: 0.45; animation: sun-spin 80s linear infinite; }
+.dark .sun-glow { background: radial-gradient(closest-side, rgb(var(--sun) / 0.3), rgb(var(--sun) / 0.08) 55%, transparent); }
+.dark .sun-rays { opacity: 0.4; }
+.sky-tint {
+  background: linear-gradient(to top, rgb(var(--sky, 255 255 255) / var(--sky-a, 0)), rgb(var(--sky, 255 255 255) / calc(var(--sky-a, 0) * 0.35)));
+}
+.dark .sky-tint { opacity: 0.45; }
+@keyframes sun-spin { to { rotate: 360deg; } }
+
+/* ---------- Footer night sky ---------- */
+.night-star { animation: twinkle var(--tw, 4s) ease-in-out var(--td, 0s) infinite; }
+@keyframes twinkle { 50% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) {
+  .sun-rays, .night-star { animation: none; }
+}
+
+/* ---------- Frosted-glass navigation ---------- */
+.glass-nav {
+  background: color-mix(in oklab, var(--color-surface) 62%, transparent);
+  border-color: rgb(255 255 255 / 0.55);
+  box-shadow: 0 10px 40px -12px rgb(14 29 22 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+.dark .glass-nav {
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
