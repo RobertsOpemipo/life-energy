@@ -28,6 +28,7 @@ export default function WorkingStepsSection({ showHeading = true }: { showHeadin
                 <div className="relative h-44 overflow-hidden rounded-2xl bg-sand">
                   <Image
                     src={s.img}
+                    placeholder="blur"
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"

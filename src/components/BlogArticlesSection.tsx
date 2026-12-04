@@ -11,6 +11,7 @@ export function ArticleCard({ item }: { item: (typeof articles)[number] }) {
       <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sand">
         <Image
           src={item.img}
+          placeholder="blur"
           alt=""
           fill
           sizes="(min-width: 768px) 33vw, 100vw"

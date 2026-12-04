@@ -1,4 +1,5 @@
 import { Accent } from '@/components/ui/SectionHeading';
+import { images } from '@/lib/site';
 
 export default function VideoBannerSection() {
   return (
@@ -10,6 +11,7 @@ export default function VideoBannerSection() {
           muted
           playsInline
           aria-hidden
+          poster={images.solarFarm.src}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         >
           <source

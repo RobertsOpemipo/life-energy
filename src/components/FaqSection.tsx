@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { PhoneCall, Plus } from 'lucide-react';
 import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
-import { faqs, site } from '@/lib/site';
+import { faqs, images, site } from '@/lib/site';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -30,7 +30,7 @@ export default function FaqSection() {
               <div className="flex -space-x-2">
                 <div className="relative h-11 w-11 overflow-hidden rounded-full bg-sand ring-2 ring-surface">
                   <Image
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80"
+                    src={images.supportAgent}
                     alt=""
                     fill
                     sizes="44px"

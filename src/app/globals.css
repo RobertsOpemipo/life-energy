@@ -164,3 +164,36 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
 html[data-theme-transition="eclipse"]::view-transition-new(root) {
   z-index: 2;
 }
+
+/* ---------- Page transitions (React <ViewTransition>, see components/ui/PageTransition) ---------- */
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+  animation: 150ms ease-in both page-fade reverse, 400ms cubic-bezier(0.65, 0, 0.35, 1) both page-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+  animation: 240ms ease-out 150ms both page-fade, 400ms cubic-bezier(0.65, 0, 0.35, 1) both page-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+  animation: 150ms ease-in both page-fade reverse, 400ms cubic-bezier(0.65, 0, 0.35, 1) both page-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+  animation: 240ms ease-out 150ms both page-fade, 400ms cubic-bezier(0.65, 0, 0.35, 1) both page-slide;
+}
+@keyframes page-fade {
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes page-slide {
+  from { translate: var(--slide-offset); }
+  to { translate: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward), ::view-transition-new(.nav-forward),
+  ::view-transition-old(.nav-back), ::view-transition-new(.nav-back) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}

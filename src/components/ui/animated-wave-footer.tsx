@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +18,7 @@ import {
   Check,
   ArrowRight,
 } from "lucide-react";
-import { navLinks, services, site } from "@/lib/site";
+import { navLinks, navTransition, services, site } from "@/lib/site";
 
 const socials = [
   { label: "Instagram", icon: Camera, href: "#" },
@@ -50,6 +51,7 @@ function Wave({
 }
 
 export default function AnimatedWaveFooter() {
+  const pathname = usePathname();
   const [subscribed, setSubscribed] = React.useState(false);
 
   return (
@@ -129,7 +131,17 @@ export default function AnimatedWaveFooter() {
             <h3 className="mb-5 text-sm font-medium text-white/40">Quick links</h3>
             <nav className="space-y-3 text-sm">
               {navLinks.map((l) => (
-                <Link key={l.href} href={l.href} className="block text-white/80 transition-colors hover:text-sun">
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  transitionTypes={navTransition(pathname, l.href)}
+                  onClick={(e) => {
+                    if (l.href === pathname) {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                  className="block text-white/80 transition-colors hover:text-sun">
                   {l.name}
                 </Link>
               ))}

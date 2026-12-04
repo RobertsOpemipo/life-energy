@@ -40,6 +40,7 @@ export default function ServicesSection() {
                 >
                   <Image
                     src={item.img}
+                    placeholder="blur"
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"

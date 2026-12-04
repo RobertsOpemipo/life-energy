@@ -7,19 +7,22 @@ import PortfolioSection from '@/components/PortfolioSection';
 import VideoBannerSection from '@/components/VideoBannerSection';
 import FaqSection from '@/components/FaqSection';
 import BlogArticlesSection from '@/components/BlogArticlesSection';
+import PageTransition from '@/components/ui/PageTransition';
 
 export default function HomePage() {
   return (
-    <>
-      <HeroSection />
-      <LogoMarquee />
-      <ServicesSection />
-      <WhyUsSection />
-      <WorkingStepsSection />
-      <VideoBannerSection />
-      <PortfolioSection />
-      <FaqSection />
-      <BlogArticlesSection />
-    </>
+    <PageTransition>
+      <>
+        <HeroSection />
+        <LogoMarquee />
+        <ServicesSection />
+        <WhyUsSection />
+        <WorkingStepsSection />
+        <VideoBannerSection />
+        <PortfolioSection />
+        <FaqSection />
+        <BlogArticlesSection />
+      </>
+    </PageTransition>
   );
 }
