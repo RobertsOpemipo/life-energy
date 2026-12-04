@@ -39,8 +39,8 @@ export default function SolarPlanner() {
       </div>
 
       {/* Controls */}
-      <div className="border-t border-white/10 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-        <div className="flex items-baseline justify-between gap-4">
+      <div className="@container border-t border-white/10 p-5 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="text-lg font-semibold">Estimate your savings</h3>
           <span className="text-xs text-white/45">Rough estimate</span>
         </div>
@@ -72,10 +72,10 @@ export default function SolarPlanner() {
           />
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3">
+        <div className="mt-8 grid grid-cols-1 gap-3 @[20rem]:grid-cols-2">
           <div className="rounded-2xl bg-sun p-4 text-night">
             <p className="text-xs font-medium text-night/60">Per year</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="mt-1 text-[1.75rem] font-semibold leading-tight tracking-tight @[20rem]:text-2xl @md:text-3xl">
               <span className="arc arc-inherit contents">
                 <SlotText value={Math.round(annual)} format={fmt} spins={0} duration={0.6} />
               </span>
@@ -83,7 +83,7 @@ export default function SolarPlanner() {
           </div>
           <div className="rounded-2xl bg-white/[0.06] p-4">
             <p className="text-xs font-medium text-white/50">Over 25 years</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="mt-1 text-[1.75rem] font-semibold leading-tight tracking-tight @[20rem]:text-2xl @md:text-3xl">
               <span className="arc arc-inherit contents">
                 <SlotText value={Math.round(lifetime)} format={fmt} spins={0} duration={0.7} />
               </span>
