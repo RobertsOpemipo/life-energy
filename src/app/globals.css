@@ -300,3 +300,14 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
   border-color: rgb(255 255 255 / 0.1);
   box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
+
+/* ---------- Inner page headers: masked title, sun rising on its arc ---------- */
+.title-reveal { overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.title-reveal > span { display: block; animation: title-up 1s cubic-bezier(0.2, 0.75, 0.15, 1) 0.2s both; }
+@keyframes title-up { from { transform: translateY(105%); opacity: 0; filter: blur(6px); } }
+.dial-arm { animation: dial-rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both; }
+@keyframes dial-rise { from { rotate: -180deg; } }
+.header-sun-glow { background: radial-gradient(closest-side, rgb(var(--sun) / 0.35), transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .title-reveal > span, .dial-arm { animation: none; }
+}

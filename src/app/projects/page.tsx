@@ -13,6 +13,7 @@ export default function ProjectsPage() {
   return (
     <PageTransition>
       <PageHeader
+          time="15:00"
         eyebrow="Case studies"
         title={
           <>

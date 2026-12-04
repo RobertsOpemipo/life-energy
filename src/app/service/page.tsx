@@ -18,6 +18,7 @@ export default function ServicePage() {
     <PageTransition>
       <>
         <PageHeader
+          time="12:30"
           eyebrow="Services"
           title={
             <>
