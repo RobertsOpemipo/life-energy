@@ -84,7 +84,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       </article>
 
-      <section className="border-t border-ink/[0.07] px-4 py-20 sm:px-8">
+      <section className="border-t border-ink/[0.07] section-y px-4 sm:px-8">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-semibold tracking-tight">Keep reading</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-6 lg:max-w-4xl">

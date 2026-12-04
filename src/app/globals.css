@@ -311,3 +311,66 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   .title-reveal > span, .dial-arm { animation: none; }
 }
+
+/*
+ * Buttons: one shape, three sizes on the 8px grid.
+ *   btn-sm 44px: secondary links inside sections (meets the 44px minimum touch target)
+ *   btn-md 48px: the default call to action
+ *   btn-lg 56px: the hero's primary actions only
+ * Labels never wrap (a wrapped label doubles the height and breaks the pill),
+ * icons are a fixed 16/18px, and every size has the same keyboard focus ring.
+ * Colour is set per use, so a button can sit on cream, forest or sun.
+ */
+@utility btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  &:active { transform: scale(0.98); }
+  &:disabled { pointer-events: none; opacity: 0.6; }
+  & svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+}
+@utility btn-sm {
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+}
+@utility btn-md {
+  height: 3rem;
+  padding-inline: 1.5rem;
+  font-size: 0.9375rem;
+}
+@utility btn-lg {
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+  & svg { width: 1.125rem; height: 1.125rem; }
+}
+
+/*
+ * Home "day" rhythm. A time marker labels the section after it, so it sits close to that
+ * section (40-48px) and far from the one before (80-112px, owned by the marker): proximity
+ * groups the label with what it introduces. The sections' own padding steps aside here.
+ */
+.day-track > section:has(+ .day-marker) { padding-bottom: 0; }
+.day-track > .day-marker + section { padding-top: 0; }
+
+/*
+ * Section rhythm: 80px of breathing room on phones, 112px from sm up. When two sections
+ * stack, they share one gap instead of adding their padding together (224px of nothing).
+ */
+@utility section-y {
+  padding-block: 5rem;
+  @variant sm { padding-block: 7rem; }
+}
+.section-y + .section-y { padding-top: 0; }

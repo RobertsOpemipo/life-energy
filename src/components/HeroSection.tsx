@@ -68,7 +68,7 @@ export default function HeroSection() {
               <Link
                 href="/contact"
                 transitionTypes={['nav-forward']}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-semibold text-night shadow-[0_10px_40px_-10px_rgb(255_178_30/0.7)] transition hover:bg-white"
+                className="group btn btn-md sm:btn-lg bg-sun text-night shadow-[0_10px_40px_-10px_rgb(255_178_30/0.7)] hover:bg-white"
               >
                 Get a free quote
                 <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -76,7 +76,7 @@ export default function HeroSection() {
               <Link
                 href="/projects"
                 transitionTypes={['nav-forward']}
-                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-4 text-base font-medium backdrop-blur-md transition hover:border-white/60 hover:bg-white/10"
+                className="btn btn-md sm:btn-lg border border-white/25 bg-white/5 backdrop-blur-md hover:border-white/60 hover:bg-white/10"
               >
                 See our projects
               </Link>

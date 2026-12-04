@@ -31,7 +31,7 @@ export default function AboutPage() {
           description="LifeEnergy delivers solar technology designed to power commercial enterprises and modern homes with zero emissions."
         />
 
-        <section className="px-4 py-20 sm:px-8 sm:py-28">
+        <section className="section-y px-4 sm:px-8">
           <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="relative h-[420px] overflow-hidden rounded-3xl bg-sand sm:h-[520px]">
               <Image src={images.crew} placeholder="blur" alt="Installation crew fitting solar panels on a flat roof" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
@@ -105,7 +105,7 @@ export default function AboutPage() {
         </section>
 
         {/* Team */}
-        <section className="px-4 py-20 sm:px-8 sm:py-28">
+        <section className="section-y px-4 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading eyebrow="The team" title={<>The people behind <Accent>your panels</Accent></>} />
             <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">

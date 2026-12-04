@@ -3,7 +3,7 @@ import FooterCta from '@/components/FooterCta';
 
 export default function FooterSection() {
   return (
-    <div className="px-3 sm:px-4 pb-3 pt-24">
+    <div className="px-3 pb-3 sm:px-4">
       <FooterCta />
 
       {/* Footer body */}

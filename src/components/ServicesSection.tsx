@@ -8,7 +8,7 @@ import { services } from '@/lib/site';
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="scroll-mt-24 px-4 py-20 sm:px-8 sm:py-28">
+    <section id="services" className="scroll-mt-24 section-y px-4 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -21,7 +21,7 @@ export default function ServicesSection() {
           />
           <Link
             href="/service"
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-cream lg:self-auto"
+            className="group btn btn-sm self-start border border-ink/15 hover:border-ink hover:bg-ink hover:text-cream lg:self-auto"
           >
             All services
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

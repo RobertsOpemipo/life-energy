@@ -93,7 +93,7 @@ export default function SolarPlanner() {
 
         <Link
           href="/contact"
-          className="group mt-6 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-night transition hover:bg-sun"
+          className="group btn btn-md mt-6 w-full text-night bg-white hover:bg-sun"
         >
           Get an exact quote
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

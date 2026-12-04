@@ -32,7 +32,7 @@ export default function ContactPage() {
           }
           description="Tell us about your property and energy needs, and we'll get back to you within one business day."
         />
-        <section className="px-4 py-20 sm:px-8 sm:py-24">
+        <section className="section-y px-4 sm:px-8">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-4">
               {details.map((d) => {

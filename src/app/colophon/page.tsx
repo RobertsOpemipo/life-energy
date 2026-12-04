@@ -121,7 +121,7 @@ export default function ColophonPage() {
         description="LifeEnergy is a fictional solar company, designed and built as a portfolio project. Here’s what’s under the hood, and where to see each piece in action."
       />
 
-      <section className="px-4 py-20 sm:px-8 sm:py-24">
+      <section className="section-y px-4 sm:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Highlights" title={<>Things worth <Accent>poking at</Accent></>} />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -144,7 +144,7 @@ export default function ColophonPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-20 sm:px-8 sm:pb-24">
+      <section className="px-4 pb-20 sm:px-8 sm:pb-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Stack" title={<>The <Accent>toolbox</Accent></>} />
@@ -187,7 +187,7 @@ export default function ColophonPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-24 sm:px-8">
+      <section className="px-4 pb-20 sm:px-8 sm:pb-28">
         <div className="mx-auto max-w-7xl rounded-3xl bg-sand/60 p-6 text-sm leading-relaxed text-ink/65 sm:p-8">
           <p>
             <span className="font-semibold text-ink">Credits.</span> Photography from Pexels and Unsplash. Components adapted

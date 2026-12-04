@@ -15,7 +15,7 @@ export default function DayMarker({ time, label, caption }: { time: string; labe
   const cy = 24 - Math.sin(angle) * 18;
 
   return (
-    <Reveal className="mx-auto flex max-w-7xl items-center gap-4 px-4 pt-16 sm:px-8 sm:pt-20">
+    <Reveal className="day-marker mx-auto flex max-w-7xl items-center gap-4 px-4 pt-20 pb-10 sm:px-8 sm:pt-28 sm:pb-12">
       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ink/15" />
       <div className="flex items-center gap-3 rounded-full border border-ink/10 bg-surface/70 py-1.5 pl-2 pr-4 backdrop-blur">
         <svg viewBox="0 0 48 28" className="h-7 w-12 shrink-0" aria-hidden>

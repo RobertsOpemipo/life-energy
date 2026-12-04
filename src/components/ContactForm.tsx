@@ -88,7 +88,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 font-medium text-cream transition hover:bg-leaf hover:text-white disabled:cursor-wait disabled:opacity-70"
+          className="group btn btn-md bg-ink text-cream hover:bg-leaf hover:text-white disabled:cursor-wait"
         >
           {pending ? (
             <>

@@ -15,7 +15,7 @@ const layout = [
 
 export default function PortfolioSection() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="section-y">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           eyebrow="Our portfolio"
@@ -28,7 +28,7 @@ export default function PortfolioSection() {
         <Link
           href="/projects"
           transitionTypes={['nav-forward']}
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-cream lg:self-auto"
+          className="group btn btn-sm self-start border border-ink/15 hover:border-ink hover:bg-ink hover:text-cream lg:self-auto"
         >
           All case studies
           <ArrowUpRight className="h-4 w-4" />
