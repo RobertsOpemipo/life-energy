@@ -1,180 +1,62 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Zap, BatteryCharging, Grid, SunMedium } from 'lucide-react';
-
-interface AnimeV3Options {
-  targets: string | HTMLElement | NodeListOf<Element>;
-  translateY?: [number, number];
-  scale?: [number, number];
-  opacity?: [number, number];
-  duration?: number;
-  easing?: string;
-  delay?: number | ((el: Element, i: number) => number);
-}
-
-interface AnimeV4Parameters {
-  translateY?: [number, number];
-  scale?: [number, number];
-  opacity?: [number, number];
-  duration?: number;
-  ease?: string;
-  delay?: number;
-}
-
-interface AnimeModuleExports {
-  default?: ((options: AnimeV3Options) => unknown) | { stagger?: (val: number, opts?: { start?: number }) => (el: Element, i: number) => number };
-  animate?: (targets: string | HTMLElement, parameters: AnimeV4Parameters) => unknown;
-  stagger?: (val: number, opts?: { start?: number }) => (el: Element, i: number) => number;
-}
-
-const services = [
-  {
-    title: 'Fossil resources',
-    desc: 'Since 1995 Reed pioneered cialist and recruitment',
-    img: 'https://images.pexels.com/photos/9875441/pexels-photo-9875441.jpeg?auto=compress&cs=tinysrgb&w=600',
-    icon: Zap,
-  },
-  {
-    title: 'Hydropower plant',
-    desc: 'Since 1995 Reed pioneered cialist and recruitment',
-    img: 'https://images.pexels.com/photos/9875432/pexels-photo-9875432.jpeg?auto=compress&cs=tinysrgb&w=600',
-    icon: BatteryCharging,
-  },
-  {
-    title: 'Wind turbines',
-    desc: 'Since 1995 Reed pioneered cialist and recruitment',
-    img: 'https://images.pexels.com/photos/2800832/pexels-photo-2800832.jpeg?auto=compress&cs=tinysrgb&w=600',
-    icon: Grid,
-  },
-  {
-    title: 'Powersun assistance',
-    desc: 'Since 1995 Reed pioneered cialist and recruitment',
-    img: 'https://images.pexels.com/photos/8853502/pexels-photo-8853502.jpeg?auto=compress&cs=tinysrgb&w=600',
-    icon: SunMedium,
-  },
-];
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
+import { services } from '@/lib/site';
 
 export default function ServicesSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          import('animejs')
-            .then((importedModule: unknown) => {
-              const moduleExports = importedModule as AnimeModuleExports;
-
-              if (typeof moduleExports.animate === 'function') {
-                moduleExports.animate('.service-card-item', {
-                  translateY: [40, 0],
-                  opacity: [1, 1],
-                  duration: 800,
-                  ease: 'outQuart',
-                });
-                moduleExports.animate('.service-card-badge', {
-                  scale: [0, 1],
-                  opacity: [1, 1],
-                  duration: 900,
-                  delay: 250,
-                  ease: 'outElastic(1, .6)',
-                });
-              } else if (typeof moduleExports.default === 'function') {
-                const v3Fn = moduleExports.default as (options: AnimeV3Options) => unknown;
-                const staggerFn = (moduleExports.default as { stagger?: (val: number, opts?: { start?: number }) => (el: Element, i: number) => number }).stagger;
-
-                v3Fn({
-                  targets: '.service-card-item',
-                  translateY: [40, 0],
-                  opacity: [0, 1],
-                  duration: 800,
-                  delay: staggerFn ? staggerFn(130) : 100,
-                  easing: 'easeOutQuart',
-                });
-                v3Fn({
-                  targets: '.service-card-badge',
-                  scale: [0, 1],
-                  opacity: [0, 1],
-                  duration: 900,
-                  delay: staggerFn ? staggerFn(130, { start: 250 }) : 250,
-                  easing: 'easeOutElastic(1, .6)',
-                });
-              }
-            })
-            .catch(() => {
-              document.querySelectorAll('.service-card-item, .service-card-badge').forEach((el) => {
-                (el as HTMLElement).style.opacity = '1';
-              });
-            });
-
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="w-full bg-[#dcfce7]/60 py-24 px-6 sm:px-12">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-[11px] font-bold text-[#1b8156] mb-3">
-            Check our solar services
-          </p>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
-            Produce your own clean save <br />
-            and the environment
-          </h2>
+    <section id="services" className="scroll-mt-24 px-4 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Our solar services"
+            title={
+              <>
+                Produce your own clean energy and <Accent>save the environment</Accent>
+              </>
+            }
+          />
+          <Link
+            href="/service"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-white lg:self-auto"
+          >
+            All services
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((item, index) => {
-            const IconComponent = item.icon;
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((item, i) => {
+            const Icon = item.icon;
             return (
-              <div
-                key={index}
-                className="service-card-item opacity-100 group bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col cursor-pointer"
-              >
-                {/* Card Image */}
-                <div className="relative w-full h-44 bg-slate-100 overflow-hidden">
+              <Reveal key={item.title} delay={i * 90}>
+                <Link
+                  href="/service"
+                  className="group relative flex h-80 sm:h-[440px] flex-col justify-end overflow-hidden rounded-3xl bg-forest p-6 text-white"
+                >
                   <Image
                     src={item.img}
-                    alt={item.title}
+                    alt=""
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                </div>
-
-                {/* Content Area with Floating Center Badge */}
-                <div className="relative pt-8 pb-7 px-5 text-center flex flex-col items-center flex-1">
-                  <div className="service-card-badge opacity-100 absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border border-emerald-100 shadow-md flex items-center justify-center text-[#1b8156] group-hover:bg-[#1b8156] group-hover:text-white group-hover:rotate-6 transition-all duration-300">
-                    <IconComponent className="w-5 h-5 stroke-[1.8]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+                  <div className="absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md transition-colors group-hover:bg-sun group-hover:text-ink">
+                    <Icon className="h-5 w-5" />
                   </div>
-
-                  <h3 className="text-sm font-extrabold text-slate-900 mb-1.5 group-hover:text-[#1b8156] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] text-slate-400 leading-relaxed max-w-[190px]">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
+                  <ArrowUpRight className="absolute right-6 top-7 h-5 w-5 opacity-0 transition-all group-hover:opacity-100" />
+                  <div className="relative">
+                    <h3 className="text-2xl font-semibold tracking-tight">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{item.desc}</p>
+                  </div>
+                </Link>
+              </Reveal>
             );
           })}
         </div>
-
       </div>
     </section>
   );
