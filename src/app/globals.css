@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -21,11 +22,44 @@
   --color-ember: #f26b1d;
 
   --animate-marquee: marquee 30s linear infinite;
+  --animate-wave: wave 22s linear infinite;
+  --animate-wave-slow: wave 38s linear infinite;
+
+  @keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+}
+
+/*
+ * shadcn/ui colour names, mapped onto the LifeEnergy palette.
+ * Because they point at our own variables, they follow light/dark mode automatically.
+ */
+@theme inline {
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-leaf);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-sand);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-sand);
+  --color-muted-foreground: color-mix(in oklab, var(--color-ink) 58%, transparent);
+  --color-accent: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --color-input: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  --color-ring: var(--color-leaf);
 }
 
 html {
@@ -75,7 +109,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-marquee { animation: none; }
+  .animate-marquee,
+  .animate-wave,
+  .animate-wave-slow { animation: none; }
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
