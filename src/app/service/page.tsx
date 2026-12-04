@@ -1,38 +1,62 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
+import PageHeader from '@/components/ui/PageHeader';
+import SectionHeading, { Accent } from '@/components/ui/SectionHeading';
+import WorkingStepsSection from '@/components/WorkingStepsSection';
+import FaqSection from '@/components/FaqSection';
+import { services } from '@/lib/site';
+
+export const metadata: Metadata = { title: 'Services' };
 
 export default function ServicePage() {
-  const steps = [
-    { num: '01', title: 'Initial consultation', img: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?w=400&q=80' },
-    { num: '02', title: 'System design', img: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=400&q=80' },
-    { num: '03', title: 'Install & active', img: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=400&q=80' },
-    { num: '04', title: 'System Monitoring', img: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=400&q=80' },
-  ];
-
   return (
-    <div className="max-w-7xl mx-auto px-6 py-16">
-      <div className="text-center mb-16">
-        <span className="text-xs uppercase font-bold tracking-widest text-emerald-600 bg-emerald-50 px-3.5 py-1 rounded-full">
-          Our 4 Working Steps
-        </span>
-        <h1 className="text-3xl font-extrabold text-slate-900 mt-3">Our Services & Process</h1>
-      </div>
+    <>
+      <PageHeader
+        eyebrow="Services"
+        title={
+          <>
+            Our services <Accent>&amp; process</Accent>
+          </>
+        }
+        description="End-to-end solar: design, engineering, installation and long-term care for homes and businesses."
+      />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {steps.map((s) => (
-          <div key={s.num} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center">
-            <div className="relative w-24 h-24 rounded-full border-2 border-emerald-400 p-1 mb-4">
-              <div className="relative w-full h-full rounded-full overflow-hidden">
-                <Image src={s.img} alt={s.title} fill className="object-cover" />
+      <section className="px-4 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl space-y-4">
+          {services.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <div key={s.title} className="grid items-center gap-6 rounded-3xl border border-ink/[0.07] bg-surface p-3 md:grid-cols-2">
+                <div className={`relative h-64 overflow-hidden rounded-2xl bg-sand md:h-80 ${i % 2 ? 'md:order-2' : ''}`}>
+                  <Image src={s.img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="px-4 pb-6 md:px-10 md:pb-0">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-leaf">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h2 className="mt-6 text-3xl font-semibold tracking-tight">{s.title}</h2>
+                  <p className="mt-3 max-w-md text-lg leading-relaxed text-ink/60">{s.desc}</p>
+                </div>
               </div>
-              <span className="absolute -top-1 -right-1 bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                {s.num}
-              </span>
-            </div>
-            <h3 className="font-bold text-slate-900 text-sm">{s.title}</h3>
-            <p className="text-xs text-slate-500 mt-1">End-to-end implementation and engineering.</p>
-          </div>
-        ))}
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionHeading
+          eyebrow="Our 4 working steps"
+          title={
+            <>
+              From first call to <Accent>first kilowatt</Accent>
+            </>
+          }
+        />
       </div>
-    </div>
+      <div className="-mt-12 sm:-mt-16">
+        <WorkingStepsSection showHeading={false} />
+      </div>
+      <FaqSection />
+    </>
   );
 }

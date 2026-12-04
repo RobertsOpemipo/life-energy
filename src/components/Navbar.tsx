@@ -1,97 +1,50 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, PhoneCall, Menu, X } from 'lucide-react';
+import { PhoneCall, Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import ThemeToggle from '@/components/ThemeToggle';
+import { navLinks, site } from '@/lib/site';
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  const links = [
-    { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Service', href: '/service' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/contact' },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="w-full bg-white border-b border-slate-100 py-3 px-4 sm:px-8 lg:px-12 sticky top-0 z-50 transition-all">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        
-        {/* Brand Logo & Name */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <BrandLogo size="md" className="group-hover:scale-105 transition-transform" />
-          <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">
-            LifeEnergy
-          </span>
-        </Link>
+    <header className="sticky top-0 z-50 px-3 sm:px-4 pt-3">
+      <div
+        className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
+          scrolled || open
+            ? 'border-ink/5 bg-surface/80 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="LifeEnergy home">
+            <BrandLogo size="md" className="transition-transform group-hover:rotate-[-6deg]" />
+            <span className="text-xl font-semibold tracking-tight text-ink">LifeEnergy</span>
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-7">
-          {links.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`text-sm font-semibold transition-colors ${
-                  isActive ? 'text-[#1b8156]' : 'text-slate-800 hover:text-[#1b8156]'
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop Search & Phone CTA */}
-        <div className="hidden sm:flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-slate-100/90 rounded-full px-4 py-2 border border-slate-200/70 focus-within:border-[#1b8156] focus-within:bg-white transition-all">
-            <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <input
-              type="text"
-              placeholder="Search"
-              className="bg-transparent text-xs text-slate-700 outline-none w-20 md:w-28 focus:w-36 transition-all placeholder:text-slate-400"
-            />
-          </div>
-
-          <a
-            href="tel:+9993265464968"
-            className="flex items-center gap-2 bg-[#1b8156] hover:bg-[#156d48] text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-sm shrink-0"
-          >
-            <PhoneCall className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">+999 3265 464968</span>
-            <span className="md:hidden">Call</span>
-          </a>
-        </div>
-
-        {/* Mobile Hamburger Toggle Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle Navigation Menu"
-          className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden pt-4 pb-6 px-2 border-t border-slate-100 mt-3 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col gap-2">
-            {links.map((link) => {
-              const isActive = pathname === link.href;
+          <nav className="hidden lg:flex items-center gap-1 rounded-full bg-ink/[0.04] p-1">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
               return (
                 <Link
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm font-semibold px-3 py-2 rounded-lg transition-colors ${
-                    isActive ? 'bg-emerald-50 text-[#1b8156]' : 'text-slate-800 hover:bg-slate-50'
+                  aria-current={active ? 'page' : undefined}
+                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                    active ? 'bg-surface text-ink shadow-sm' : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   {link.name}
@@ -100,26 +53,74 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="flex flex-col gap-3 pt-2 border-t border-slate-100">
-            <div className="flex items-center gap-2 bg-slate-100/90 rounded-xl px-3.5 py-2.5 border border-slate-200">
-              <Search className="w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search"
-                className="bg-transparent text-xs text-slate-700 outline-none w-full"
-              />
-            </div>
-
+          <div className="hidden sm:flex items-center gap-2">
+            <ThemeToggle className="flex" />
             <a
-              href="tel:+9993265464968"
-              className="flex items-center justify-center gap-2 bg-[#1b8156] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-sm"
+              href={site.phoneHref}
+              className="hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink transition-colors"
             >
-              <PhoneCall className="w-4 h-4" />
-              <span>+999 3265 464968</span>
+              <PhoneCall className="h-4 w-4 text-leaf" />
+              {site.phone}
             </a>
+            <Link
+              href="/contact"
+              className="group flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-leaf hover:text-white"
+            >
+              Get a quote
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle className="flex sm:hidden" />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            className="lg:hidden rounded-xl p-2 text-ink hover:bg-ink/5 transition"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
           </div>
         </div>
-      )}
+
+        {open && (
+          <div className="lg:hidden border-t border-ink/5 px-4 pb-5 pt-3">
+            <nav className="flex flex-col">
+              {navLinks.map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={`rounded-xl px-3 py-3 text-lg font-medium ${
+                      active ? 'bg-mint text-leaf' : 'text-ink hover:bg-ink/5'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <a
+                href={site.phoneHref}
+                className="flex items-center justify-center gap-2 rounded-xl border border-ink/10 py-3 text-sm font-medium"
+              >
+                <PhoneCall className="h-4 w-4 text-leaf" /> Call us
+              </a>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-ink py-3 text-sm font-medium text-cream"
+              >
+                Get a quote <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }
