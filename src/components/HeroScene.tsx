@@ -283,8 +283,18 @@ export default function HeroScene({ className = '' }: { className?: string }) {
           portrait = w / h < 1;
           camera.fov = portrait ? 55 : 42; // wider lens on portrait screens
           camera.updateProjectionMatrix();
-          // On portrait screens the text fills the top, so drop the horizon to ~70% down and bring the sun in.
-          lookTarget.y = portrait ? 11 : 6.5;
+          // On phones the hero marks a clear band for the horizon ([data-hero-horizon]); aim the camera so
+          // the horizon lands inside it, however tall the text above has wrapped. Otherwise use fixed framing.
+          const anchor = mount.parentElement?.querySelector<HTMLElement>('[data-hero-horizon]');
+          if (anchor && anchor.offsetHeight > 0) {
+            const mr = mount.getBoundingClientRect();
+            const ar = anchor.getBoundingClientRect();
+            const frac = (ar.top - mr.top + ar.height * 0.62) / mr.height; // horizon position, 0 = top
+            const half = THREE.MathUtils.degToRad(camera.fov / 2);
+            lookTarget.y = 3 + 40 * (2 * frac - 1) * Math.tan(half);
+          } else {
+            lookTarget.y = portrait ? 11 : 6.5;
+          }
           sun.position.x = portrait ? 7 : 18;
           if (reduceMotion) render(10);
         };
@@ -330,6 +340,7 @@ export default function HeroScene({ className = '' }: { className?: string }) {
         const ro = new ResizeObserver(resize);
         ro.observe(mount);
         resize();
+        document.fonts?.ready.then(() => !disposed && resize()); // text reflow after web fonts load
 
         let raf = 0;
         let start = performance.now();

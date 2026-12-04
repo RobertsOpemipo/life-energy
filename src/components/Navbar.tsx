@@ -93,7 +93,7 @@ export default function Navbar() {
             <ThemeToggle className="flex" />
             <a
               href={site.phoneHref}
-              className={`hidden md:flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+              className={`hidden md:flex lg:hidden xl:flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                 overlay ? 'text-white/80 hover:text-white' : 'text-ink/70 hover:text-ink'
               }`}
             >
@@ -103,7 +103,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               {...linkProps('/contact')}
-              className={`group flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`group flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                 overlay ? 'bg-white text-night hover:bg-sun' : 'bg-ink text-cream hover:bg-leaf hover:text-white'
               }`}
             >
