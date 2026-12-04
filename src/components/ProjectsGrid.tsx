@@ -28,7 +28,7 @@ export default function ProjectsGrid() {
                   setFilter(c);
                 })
               }
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${
                 active ? 'border-ink bg-ink text-cream' : 'border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink'
               }`}
             >

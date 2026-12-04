@@ -6,7 +6,7 @@ import { steps } from '@/lib/site';
 
 export default function WorkingStepsSection({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <section className="px-4 py-20 sm:px-8 sm:py-28">
+    <section className="section-y px-4 sm:px-8">
       <div className="mx-auto max-w-7xl">
         {showHeading && (
           <SectionHeading

@@ -27,7 +27,7 @@ export default function BlogPage() {
           }
           description="Guides, news and practical advice on making the most of solar energy."
         />
-        <section className="px-4 py-20 sm:px-8 sm:py-24">
+        <section className="section-y px-4 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <FeaturedArticle item={featured} />
             <h2 className="mt-20 text-sm font-medium text-ink/50">More articles</h2>

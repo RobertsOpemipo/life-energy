@@ -28,7 +28,7 @@ export default function ServicePage() {
           description="End-to-end solar: design, engineering, installation and long-term care for homes and businesses."
         />
 
-        <section className="px-4 py-20 sm:px-8 sm:py-28">
+        <section className="section-y px-4 sm:px-8">
           <div className="mx-auto max-w-7xl space-y-4">
             {services.map((s, i) => {
               const Icon = s.icon;

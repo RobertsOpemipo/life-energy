@@ -17,17 +17,17 @@ export default function FooterCta() {
           <h2 className="max-w-2xl text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.02] text-night text-balance">
             Let&apos;s talk about your <Accent>next solar</Accent> project.
           </h2>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-night px-7 py-4 text-base font-medium text-white transition hover:bg-forest"
+              className="group btn btn-md bg-night text-white hover:bg-forest"
             >
               Get started now
               <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
               href={site.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-night/20 px-6 py-4 text-base font-medium text-night transition hover:bg-night/5"
+              className="btn btn-md border border-night/20 text-night hover:border-night/40 hover:bg-night/5"
             >
               <PhoneCall className="h-4 w-4" /> {site.phone}
             </a>

@@ -74,7 +74,7 @@ export function FeaturedArticle({ item }: { item: Article }) {
           {item.title}
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-ink/60">{item.excerpt}</p>
-        <span className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition-colors group-hover:bg-leaf group-hover:text-white">
+        <span className="btn btn-sm mt-8 self-start bg-ink text-cream group-hover:bg-leaf group-hover:text-white">
           Read article
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
@@ -85,7 +85,7 @@ export function FeaturedArticle({ item }: { item: Article }) {
 
 export default function BlogArticlesSection() {
   return (
-    <section className="px-4 py-20 sm:px-8 sm:py-28">
+    <section className="section-y px-4 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -98,7 +98,7 @@ export default function BlogArticlesSection() {
           />
           <Link
             href="/blog"
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-cream lg:self-auto"
+            className="group btn btn-sm self-start border border-ink/15 hover:border-ink hover:bg-ink hover:text-cream lg:self-auto"
           >
             View all posts
             <ArrowUpRight className="h-4 w-4" />

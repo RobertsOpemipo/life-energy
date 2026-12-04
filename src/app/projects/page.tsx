@@ -22,7 +22,7 @@ export default function ProjectsPage() {
         }
         description="Every roof and every site is different. Here is how we solved the tricky parts on a few of our favourite installs."
       />
-      <section className="px-4 py-16 sm:px-8 sm:py-20">
+      <section className="section-y px-4 sm:px-8">
         <div className="mx-auto max-w-7xl">
           <ProjectsGrid />
         </div>

@@ -21,7 +21,7 @@ export default function HomePage() {
     <PageTransition>
       <HeroSection />
       <SunJourney trackId="day" />
-      <div id="day" className="relative z-[1]">
+      <div id="day" className="day-track relative z-[1]">
         <LogoMarquee />
         <DayMarker time="07:00" label="Morning" caption="The panels wake up with the first light" />
         <ServicesSection />

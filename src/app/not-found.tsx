@@ -14,7 +14,7 @@ const popular = [
 
 export default function NotFound() {
   return (
-    <section className="px-3 pt-2 sm:px-4">
+    <section className="px-3 pb-20 pt-2 sm:px-4 sm:pb-28">
       <div className="relative overflow-hidden rounded-[2rem] bg-forest px-6 py-20 text-white sm:px-12 sm:py-28">
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-leaf/40 blur-3xl" />
 
@@ -31,13 +31,13 @@ export default function NotFound() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/"
-                className="group inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-medium text-night transition hover:bg-white"
+                className="group btn btn-md bg-sun text-night hover:bg-white"
               >
                 <Home className="h-4 w-4" /> Back to home
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 font-medium text-white transition hover:border-white/60"
+                className="btn btn-md border border-white/20 text-white hover:border-white/60 hover:bg-white/5"
               >
                 Contact us
               </Link>
