@@ -124,20 +124,20 @@ export default function AnimatedWaveFooter() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-5 pt-24 sm:px-12 sm:pt-28">
+      <div className="relative z-10 mx-auto flex w-full max-w-[calc(80rem+2rem)] flex-1 flex-col px-7 pt-24 sm:px-9">
         {showCta && (
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <div className="max-w-5xl">
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sun">
-                <span className="h-1.5 w-1.5 rounded-full bg-sun" /> Ready when you are
-              </p>
-              <h2 className="mt-5 text-[clamp(2.5rem,8vw,5rem)] font-semibold leading-[0.98] tracking-tight text-balance">
-                Let&apos;s talk about your <Accent><span className="text-sun">next solar</span></Accent> project.
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sun">
+              <span className="h-1.5 w-1.5 rounded-full bg-sun" /> Ready when you are
+            </p>
+            <h2 className="mt-5 max-w-5xl text-[clamp(2.5rem,8vw,5.5rem)] font-semibold leading-[0.96] tracking-[-0.035em] text-balance">
+              Let&apos;s talk about your <Accent><span className="text-sun">next solar</span></Accent> project.
+            </h2>
+            {/* Same pattern as the hero: the pitch on the left, the actions aligned to the right edge. */}
+            <div className="mt-8 flex flex-col gap-8 border-t border-white/15 pt-8 lg:mt-12 lg:flex-row lg:items-center lg:justify-between">
+              <p className="max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
                 A free survey, a clear quote and a system designed around your roof — usually within a week.
               </p>
-            </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
@@ -154,10 +154,11 @@ export default function AnimatedWaveFooter() {
                 <PhoneCall /> {site.phone}
               </a>
             </div>
+            </div>
           </div>
         )}
 
-        <div className={`grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 ${showCta ? "mt-auto pt-20 sm:pt-24" : ""}`}>
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 ${showCta ? "mt-auto pt-16 sm:pt-20" : ""}`}>
           {/* Brand + newsletter */}
           <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="flex items-center gap-2.5">
@@ -289,10 +290,6 @@ export default function AnimatedWaveFooter() {
               </>
             )}
           </p>
-          <Link href="/colophon" className="group inline-flex items-center gap-1.5 text-white/75 transition-colors hover:text-sun">
-            How it&apos;s built
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
         </div>
       </div>
     </footer>

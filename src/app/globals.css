@@ -253,10 +253,6 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
 @keyframes hero-word {
   from { transform: translateY(110%) rotate(5deg); opacity: 0; filter: blur(6px); }
 }
-.hero-float { animation: hero-float 6s ease-in-out infinite; }
-@keyframes hero-float { 50% { transform: translateY(-10px); } }
-.hero-ring { stroke-dasharray: 0 100; animation: hero-ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.8s forwards; }
-@keyframes hero-ring { to { stroke-dasharray: 75 100; } }
 @supports (animation-timeline: view()) {
   .hero-content {
     animation: hero-out linear both;
@@ -266,8 +262,7 @@ html[data-theme-transition="eclipse"]::view-transition-new(root) {
   @keyframes hero-out { to { opacity: 0; transform: translateY(-60px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-in, .hero-word > span, .hero-float, .hero-content { animation: none; }
-  .hero-ring { animation: none; stroke-dasharray: 75 100; }
+  .hero-in, .hero-word > span, .hero-content { animation: none; }
 }
 
 /* ---------- Home: the sun's journey behind the sections ---------- */
