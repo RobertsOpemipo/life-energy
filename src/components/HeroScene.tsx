@@ -274,6 +274,33 @@ export default function HeroScene({ className = '' }: { className?: string }) {
         };
 
         let portrait = false;
+        /*
+         * On wide screens the headline sits left and an aside (pitch + buttons) right. Put the sun in the
+         * open sky between them, wherever the text ends, so it never rises behind the buttons.
+         * Returns the world x for the sun, or null when the two are stacked (phones, tablets).
+         */
+        const sunXBetweenTitleAndAside = () => {
+          const root = mount.parentElement;
+          const title = root?.querySelector<HTMLElement>('[data-hero-title]');
+          const aside = root?.querySelector<HTMLElement>('[data-hero-aside]');
+          if (!title || !aside) return null;
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const textRight = Math.max(...Array.from(range.getClientRects(), (r) => r.right));
+          const asideLeft = aside.getBoundingClientRect().left;
+          if (!(asideLeft > textRight)) return null;
+          const mr = mount.getBoundingClientRect();
+          const targetNdc = (((textRight + asideLeft) / 2 - mr.left) / mr.width) * 2 - 1;
+          // With the camera only pitching (no yaw), screen x is linear in world x at a fixed depth.
+          camera.position.set(0, 3, 10);
+          camera.lookAt(lookTarget);
+          camera.updateMatrixWorld();
+          const p = new THREE.Vector3();
+          const ndcAt = (x: number) => p.set(x, 9, sun.position.z).project(camera).x;
+          const n0 = ndcAt(0);
+          const slope = ndcAt(10) - n0;
+          return slope ? THREE.MathUtils.clamp(((targetNdc - n0) / slope) * 10, 0, 40) : null;
+        };
         const resize = () => {
           const w = mount.clientWidth;
           const h = mount.clientHeight;
@@ -295,7 +322,7 @@ export default function HeroScene({ className = '' }: { className?: string }) {
           } else {
             lookTarget.y = portrait ? 11 : 6.5;
           }
-          sun.position.x = portrait ? 7 : 18;
+          sun.position.x = portrait ? 7 : sunXBetweenTitleAndAside() ?? 18;
           if (reduceMotion) render(10);
         };
 
